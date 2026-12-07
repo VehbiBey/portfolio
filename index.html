@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mehmet Vehbi Demir — Yazılım Geliştirme / Siber Güvenlik</title>
+  <meta name="description" content="Mehmet Vehbi Demir — Mobil uygulama geliştirme ve siber güvenlik alanlarına odaklanan yazılım geliştirici ve Yönetim Bilişim Sistemleri öğrencisi." />
+
+  <!-- Tipografi: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-loading">
+  <!-- Intro / Preloader Ekranı -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__meta">
+        <span class="mono">MVD // PORTFÖY</span>
+        <span class="mono" id="preloader-percent">00%</span>
+      </div>
+      <div class="preloader__title-wrap">
+        <div class="preloader__title">MEHMET VEHBİ DEMİR</div>
+      </div>
+      <div class="preloader__subtitle-wrap">
+        <div class="preloader__subtitle mono">YAZILIM GELİŞTİRME / SİBER GÜVENLİK</div>
+      </div>
+      <div class="preloader__bar-track">
+        <div class="preloader__bar-fill" id="preloader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sabit Navigasyon Çubuğu -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#hero" class="brand" aria-label="Mehmet Vehbi Demir Ana Sayfa">
+        <span class="brand__mark">MVD</span>
+        <span class="brand__sep" aria-hidden="true">/</span>
+        <span class="brand__name">Mehmet Vehbi Demir</span>
+      </a>
+
+      <nav class="nav" id="desktop-nav" aria-label="Ana Menü">
+        <ul class="nav__list">
+          <li><a href="#hakkimda" class="nav__link" data-section="hakkimda">Hakkımda</a></li>
+          <li><a href="#yetkinlikler" class="nav__link" data-section="yetkinlikler">Yetkinlikler</a></li>
+          <li><a href="#deneyim" class="nav__link" data-section="deneyim">Deneyim &amp; Eğitim</a></li>
+          <li><a href="#projeler" class="nav__link" data-section="projeler">Projeler</a></li>
+          <li><a href="#sertifikalar" class="nav__link" data-section="sertifikalar">Sertifikalar</a></li>
+          <li><a href="#iletisim" class="nav__link" data-section="iletisim">İletişim</a></li>
+        </ul>
+        <span class="nav__underline" id="nav-underline" aria-hidden="true"></span>
+      </nav>
+
+      <div class="header__actions">
+        <button
+          type="button"
+          class="btn btn--ghost btn--sm copy-email-trigger"
+          data-copy="mehvehdem@gmail.com"
+          aria-label="E-posta adresini kopyala"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14"></rect>
+            <polyline points="3 7 12 13 21 7"></polyline>
+          </svg>
+          <span class="mono">mehvehdem@gmail.com</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Menüyü aç"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobil Çekmece Menü -->
+  <div class="mobile-backdrop" id="mobile-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobil Menü" aria-hidden="true">
+    <div class="mobile-drawer__header">
+      <span class="mono">NAVİGASYON</span>
+      <button type="button" class="mobile-drawer__close" id="mobile-close" aria-label="Menüyü kapat">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-drawer__nav">
+      <a href="#hakkimda" class="mobile-drawer__link"><span class="mono">01</span>Hakkımda</a>
+      <a href="#yetkinlikler" class="mobile-drawer__link"><span class="mono">02</span>Yetkinlikler</a>
+      <a href="#deneyim" class="mobile-drawer__link"><span class="mono">03</span>Deneyim &amp; Eğitim</a>
+      <a href="#projeler" class="mobile-drawer__link"><span class="mono">04</span>Projeler</a>
+      <a href="#sertifikalar" class="mobile-drawer__link"><span class="mono">05</span>Sertifikalar</a>
+      <a href="#iletisim" class="mobile-drawer__link"><span class="mono">06</span>İletişim</a>
+    </nav>
+    <div class="mobile-drawer__footer">
+      <button type="button" class="btn btn--outline btn--full copy-email-trigger" data-copy="mehvehdem@gmail.com">
+        <span class="mono">mehvehdem@gmail.com</span>
+        <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13"></rect>
+          <path d="M5 15H4V4h11v1"></path>
+        </svg>
+      </button>
+      <div class="mobile-drawer__socials">
+        <a href="https://github.com/VehbiBey" target="_blank" rel="noopener noreferrer" class="mono">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/mehmet-vehbi-demir-854734289/" target="_blank" rel="noopener noreferrer" class="mono">LinkedIn ↗</a>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- 01. HERO ALANI -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero__content">
+            <div class="hero__eyebrow reveal">
+              <span class="status-square" aria-hidden="true"></span>
+              <span class="mono">BANDIRMA, TÜRKİYE</span>
+              <span class="hero__divider" aria-hidden="true">//</span>
+              <span class="mono">YAZILIM GELİŞTİRME / SİBER GÜVENLİK</span>
+            </div>
+
+            <h1 class="hero__title reveal">
+              Mehmet Vehbi<br />
+              <span class="hero__title-accent">Demir</span>
+            </h1>
+
+            <p class="hero__lead reveal">
+              Mobil uygulama geliştirme ve siber güvenlik alanlarına odaklanan 3. sınıf Yönetim Bilişim Sistemleri öğrencisiyim.
+              &lsquo;İyi Ki&rsquo; ve &lsquo;CampusHub&rsquo; projeleriyle teorik bilgiyi somut ürünlere dönüştürüyor, teknoloji topluluklarında liderlik ve proje koordinasyonu yürütüyorum.
+            </p>
+
+            <div class="hero__actions reveal">
+              <a href="#projeler" class="btn btn--primary">
+                <span>Projeleri İncele</span>
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+              <a href="#iletisim" class="btn btn--outline">
+                <span>İletişime Geç</span>
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero__panel reveal" aria-label="Hızlı Profil Özeti">
+            <div class="spec-cell">
+              <span class="spec-cell__label mono">UNVAN</span>
+              <span class="spec-cell__value">Yazılım Geliştirme / Siber Güvenlik</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell__label mono">EĞİTİM</span>
+              <span class="spec-cell__value">Bandırma Onyedi Eylül Üni. — YBS (3.00/4.00)</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell__label mono">AKTİF PROJE</span>
+              <span class="spec-cell__value">İyi Ki (Flutter Mobil Uygulama)</span>
+            </div>
+            <div class="spec-cell spec-cell--links">
+              <span class="spec-cell__label mono">BAĞLANTILAR</span>
+              <div class="spec-links">
+                <a href="https://github.com/VehbiBey" target="_blank" rel="noopener noreferrer" class="inline-link">
+                  <span>GitHub</span>
+                  <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/mehmet-vehbi-demir-854734289/" target="_blank" rel="noopener noreferrer" class="inline-link">
+                  <span>LinkedIn</span>
+                  <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. HAKKIMDA -->
+    <section class="section" id="hakkimda">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">01</span>
+          <h2 class="section-title">Hakkımda</h2>
+          <span class="section-tag mono">PROFİL ÖZETİ</span>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-main reveal">
+            <p class="about-text">
+              Yazılım geliştirme, özellikle mobil uygulama ve siber güvenlik alanlarına odaklanan 3. sınıf öğrencisiyim.
+              Teknofest Topluluğu&rsquo;ndaki başkan yardımcılığı ve topluluk liderliği gibi rollerimde edindiğim organizasyon ve takım çalışması becerilerini, teknik süreçlerle harmanlıyorum.
+            </p>
+            <p class="about-text">
+              &lsquo;İyi Ki&rsquo; ve &lsquo;CampusHub&rsquo; benzeri mobil uygulama ve girişim projelerinde aktif rol alarak teorik bilgilerimi somut ürünlere dönüştürüyor; GitHub ekosisteminde sürekli öğrenmeye ve üretmeye devam ediyorum.
+            </p>
+          </div>
+
+          <div class="about-meta reveal">
+            <div class="meta-row">
+              <span class="meta-row__key mono">KONUM</span>
+              <span class="meta-row__val">Bandırma, Türkiye</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-row__key mono">DİLLER</span>
+              <span class="meta-row__val">Türkçe, İngilizce (B2)</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-row__key mono">E-POSTA</span>
+              <button type="button" class="meta-row__copy copy-email-trigger" data-copy="mehvehdem@gmail.com">
+                <span class="mono">mehvehdem@gmail.com</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13"></rect>
+                  <path d="M5 15H4V4h11v1"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="meta-row">
+              <span class="meta-row__key mono">TELEFON</span>
+              <a href="tel:+905511313330" class="meta-row__val mono">+90 551 131 33 30</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. YETKİNLİKLER -->
+    <section class="section" id="yetkinlikler">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">02</span>
+          <h2 class="section-title">Teknik Yetkinlikler</h2>
+          <span class="section-tag mono">YETENEK MATRİSİ</span>
+        </div>
+
+        <div class="skills-matrix">
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono skill-card__code">KAT // 01</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 class="skill-card__title">Diller &amp; Framework&rsquo;ler</h3>
+            <ul class="tag-list">
+              <li class="tag">Flutter</li>
+              <li class="tag">React Native</li>
+              <li class="tag">C#</li>
+              <li class="tag">Python</li>
+              <li class="tag">JavaScript</li>
+              <li class="tag">SQL</li>
+              <li class="tag">HTML/HTML5</li>
+              <li class="tag">CSS/CSS3</li>
+              <li class="tag">Bootstrap</li>
+              <li class="tag">Visual Basic</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono skill-card__code">KAT // 02</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <path d="M12 2L4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3z"></path>
+              </svg>
+            </div>
+            <h3 class="skill-card__title">Siber Güvenlik &amp; Versiyon</h3>
+            <ul class="tag-list">
+              <li class="tag">Kali Linux</li>
+              <li class="tag">Nmap</li>
+              <li class="tag">Git &amp; GitHub</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono skill-card__code">KAT // 03</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="9" y1="21" x2="9" y2="9"></line>
+              </svg>
+            </div>
+            <h3 class="skill-card__title">Araçlar &amp; Teknolojiler</h3>
+            <ul class="tag-list">
+              <li class="tag">Visual Studio Code</li>
+              <li class="tag">Visual Studio</li>
+              <li class="tag">Godot</li>
+              <li class="tag">Arduino IDE</li>
+              <li class="tag">Photoshop Illustrator</li>
+              <li class="tag">Notion</li>
+              <li class="tag">Word</li>
+              <li class="tag">Excel</li>
+              <li class="tag">Power Point</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono skill-card__code">KAT // 04</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"></path>
+              </svg>
+            </div>
+            <h3 class="skill-card__title">Yönetim &amp; Diller</h3>
+            <ul class="tag-list">
+              <li class="tag">Proje Yönetimi</li>
+              <li class="tag">Ekip Çalışması</li>
+              <li class="tag">Analitik Düşünme</li>
+              <li class="tag tag--accent">Türkçe</li>
+              <li class="tag tag--accent">İngilizce B2</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. DENEYİM & EĞİTİM -->
+    <section class="section" id="deneyim">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">03</span>
+          <h2 class="section-title">Deneyim &amp; Eğitim</h2>
+          <span class="section-tag mono">ZAMAN ÇİZELGESİ</span>
+        </div>
+
+        <div class="timeline-layout">
+          <!-- İş ve Topluluk Deneyimleri -->
+          <div class="timeline-column">
+            <h3 class="subsection-title reveal">
+              <span class="mono">A //</span> İş ve Topluluk Deneyimleri
+            </h3>
+
+            <ol class="timeline">
+              <li class="timeline__item reveal">
+                <span class="timeline__marker" aria-hidden="true"></span>
+                <div class="timeline__meta">
+                  <span class="mono timeline__date">10/2024 – Devam Ediyor</span>
+                  <span class="mono timeline__badge">AKTİF</span>
+                </div>
+                <h4 class="timeline__role">Başkan Yardımcılığı</h4>
+                <p class="timeline__org">Çerkes Kültür Topluluğu — Bandırma Onyedi Eylül Üniversitesi</p>
+                <ul class="timeline__points">
+                  <li>Bandırma Onyedi Eylül Üniversitesi Çerkes Kültür Topluluğunda Başkan Yardımcılığı yapıyorum.</li>
+                  <li>Topluluğun vizyonu doğrultusunda kültürel etkinlikler planladım ve proje koordinasyon süreçlerini uçtan uca yönettim.</li>
+                  <li>Geleneksel el sanatlarını yaşatmaya ve tanıtmaya yönelik &ldquo;Nartların Eseri&rdquo; gibi projelerin konseptini oluşturup operasyonel süreçlerine liderlik ettim.</li>
+                  <li>Kafkas dans ekibi organizasyonları, üye alım süreçleri ve topluluk etkinliklerinde aktif rol alarak stratejik karar alma ve ekip yönetimi sorumluluklarını üstlendim.</li>
+                </ul>
+              </li>
+
+              <li class="timeline__item reveal">
+                <span class="timeline__marker" aria-hidden="true"></span>
+                <div class="timeline__meta">
+                  <span class="mono timeline__date">09/2025 – 11/2025</span>
+                </div>
+                <h4 class="timeline__role">Topluluk Başkanı ve Kurucu Üye</h4>
+                <p class="timeline__org">BANÜ Teknofest Topluluğu</p>
+                <ul class="timeline__points">
+                  <li>Topluluğun yıllık hedeflerini, vizyonunu ve stratejik yol haritasını belirleyerek yönetim kuruluna ve alt ekiplere liderlik ettim.</li>
+                  <li>Yazılım geliştirme, mobil uygulama ve diğer teknoloji odaklı proje takımlarının çalışmalarını üst düzeyde denetledim; ekiplerin ihtiyaç duyduğu kaynak ve mentorluk ağını sağladım.</li>
+                  <li>Üniversite yönetimi, akademik danışmanlar ve dış paydaşlarla (sponsorlar, konuşmacılar) olan ilişkileri yürüterek topluluğun ekosistemdeki bilinirliğini ve etkisini artırdım.</li>
+                </ul>
+              </li>
+
+              <li class="timeline__item reveal">
+                <span class="timeline__marker" aria-hidden="true"></span>
+                <div class="timeline__meta">
+                  <span class="mono timeline__date">01/2025 – 06/2025</span>
+                </div>
+                <h4 class="timeline__role">Başkan Yardımcısı ve Kurucu Üye</h4>
+                <p class="timeline__org">BANÜ Teknofest Topluluğu</p>
+                <ul class="timeline__points">
+                  <li>Topluluğun kuruluş aşamasına liderlik ederek vizyon, strateji ve temel ekip yapısının oluşturulmasında aktif rol oynadım.</li>
+                  <li>Teknofest yarışmalarına hazırlık sürecinde, teknoloji ve yazılım odaklı proje takımlarının kurulmasını ve çalışma süreçlerini Proje Koordinatörü şapkasıyla yönettim.</li>
+                  <li>Üniversite çapında teknoloji farkındalığını artırmak amacıyla çeşitli eğitim, seminer ve proje geliştirme etkinliklerinin organizasyonunu uçtan uca yürüttüm.</li>
+                </ul>
+              </li>
+
+              <li class="timeline__item reveal">
+                <span class="timeline__marker" aria-hidden="true"></span>
+                <div class="timeline__meta">
+                  <span class="mono timeline__date">11/2023 – 06/2024</span>
+                </div>
+                <h4 class="timeline__role">Bilgisayar Eğitmeni</h4>
+                <p class="timeline__org">Kariyer.net — Robotik Kodlama ve İllüstrasyon Eğitmenliği</p>
+                <ul class="timeline__points">
+                  <li>8-18 yaş aralığındaki öğrencilere yönelik robotik kodlama ve dijital illüstrasyon eğitimleri verdim.</li>
+                  <li>Öğrencilerin algoritmik düşünme, problem çözme ve yaratıcı tasarım yetkinliklerini geliştirmeye yönelik ders içerikleri planladım ve uyguladım.</li>
+                  <li>Öğrencilerin öğrenme süreçlerini yakından takip ederek, teknik projelerinde onlara birebir mentorluk sağladım.</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Eğitim -->
+          <div class="timeline-column">
+            <h3 class="subsection-title reveal">
+              <span class="mono">B //</span> Eğitim
+            </h3>
+
+            <ol class="timeline">
+              <li class="timeline__item reveal">
+                <span class="timeline__marker" aria-hidden="true"></span>
+                <div class="timeline__meta">
+                  <span class="mono timeline__date">09/2023 – Devam Ediyor</span>
+                  <span class="mono timeline__badge">3.00 / 4.00</span>
+                </div>
+                <h4 class="timeline__role">Ömer Seyfettin UBF – Yönetim Bilişim Sistemleri</h4>
+                <p class="timeline__org">Bandırma Onyedi Eylül Üniversitesi</p>
+                <p class="timeline__loc mono">Bandırma, Türkiye</p>
+              </li>
+
+              <li class="timeline__item reveal">
+                <span class="timeline__marker" aria-hidden="true"></span>
+                <div class="timeline__meta">
+                  <span class="mono timeline__date">09/2019 – 06/2023</span>
+                  <span class="mono timeline__badge">89 / 100</span>
+                </div>
+                <h4 class="timeline__role">İmam Hatip Lisesi</h4>
+                <p class="timeline__org">Simav Anadolu İmam Hatip Lisesi — Okul Birinciliği</p>
+                <p class="timeline__loc mono">Kütahya, Türkiye</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. PROJELER -->
+    <section class="section" id="projeler">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">04</span>
+          <h2 class="section-title">Projeler</h2>
+          <span class="section-tag mono">SEÇİLİ ÇALIŞMALAR</span>
+        </div>
+
+        <!-- Filtre Çubuğu -->
+        <div class="filter-bar reveal" role="tablist" aria-label="Proje filtreleri">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Tümü</button>
+          <button type="button" class="filter-btn" data-filter="automation" role="tab" aria-selected="false">Python &amp; Otomasyon</button>
+          <button type="button" class="filter-btn" data-filter="flutter" role="tab" aria-selected="false">Flutter &amp; Mobil</button>
+          <button type="button" class="filter-btn" data-filter="security" role="tab" aria-selected="false">Güvenlik &amp; Mimari</button>
+          <button type="button" class="filter-btn" data-filter="product" role="tab" aria-selected="false">Ürün &amp; Girişim</button>
+          <button type="button" class="filter-btn" data-filter="management" role="tab" aria-selected="false">Proje Yönetimi</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Proje 1: Trendyol Fatura & Mikro Portal Otomasyon Botu -->
+          <article class="project-card reveal" data-categories="automation security product">
+            <div class="project-card__top">
+              <div>
+                <span class="mono project-card__date">2026 – Devam Ediyor</span>
+                <span class="mono project-card__type">Otomasyon &amp; Web Uygulaması • v1.0.2</span>
+              </div>
+              <a
+                href="https://github.com/VehbiBey/FaturaBot"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-card__icon-link"
+                aria-label="FaturaBot GitHub deposunu incele"
+                title="GitHub: VehbiBey/FaturaBot"
+              >
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+
+            <h3 class="project-card__title">Trendyol Fatura &amp; Mikro Portal Otomasyon Botu</h3>
+            <p class="project-card__role mono">Yazılım Geliştirici — Uçtan Uca Mimari &amp; Otomasyon</p>
+
+            <ul class="project-card__list">
+              <li>Trendyol Satıcı (Partner) API ile Mikro Grup e-Arşiv Fatura Portalını uçtan uca bağlayarak siparişleri <code>PENDING → DRAFT → APPROVED → COMPLETED</code> yaşam döngüsünde yöneten, tek tıkla toplu kesim, onaylama ve PDF yükleme destekli otomasyon sistemi geliştirdim.</li>
+              <li>Mikro/GİB portalında taslak oluşturma, onaylama ve resmi e-Arşiv PDF indirme süreçlerini Playwright tarayıcı otomasyonu ile kurguladım; Trendyol üzerinde önceden faturalandırılmış veya iptal/iade edilmiş siparişleri çift yönlü canlı API doğrulamasıyla yakalayarak mükerrer fatura kesimini engelledim.</li>
+              <li>Vergi Usul Kanunu (VUK 231/5) kapsamındaki 7 günlük fatura süresini anlık denetleyen SLA uyarı motoru ve Trendyol ürün/varyantlarını kod değiştirmeden web panelinden standart stok kalemlerine haritalayan dinamik ürün eşleştirme (mapping) modülü tasarladım.</li>
+              <li>FastAPI, SQLAlchemy (SQLite/PostgreSQL), TailwindCSS ve Alpine.js tabanlı yönetim paneline tam boyutlu e-Arşiv PDF önizleme modalı, bcrypt/JWT kimlik doğrulama, 7 günlük otomatik TTL arşiv temizleme servisi ve mağaza bazlı Telegram bildirim entegrasyonu ekledim.</li>
+            </ul>
+
+            <ul class="tag-list project-card__tags">
+              <li class="tag">Python</li>
+              <li class="tag">FastAPI</li>
+              <li class="tag">Playwright</li>
+              <li class="tag">SQLAlchemy</li>
+              <li class="tag">Trendyol API</li>
+              <li class="tag">Telegram Bot</li>
+              <li class="tag">TailwindCSS &amp; Alpine.js</li>
+              <li class="tag">APScheduler</li>
+            </ul>
+          </article>
+
+          <!-- Proje 2: İyi Ki -->
+          <article class="project-card reveal" data-categories="flutter security product">
+            <div class="project-card__top">
+              <div>
+                <span class="mono project-card__date">01/2026 – Devam Ediyor</span>
+                <span class="mono project-card__type">Bireysel Proje</span>
+              </div>
+              <a
+                href="https://github.com/VehbiBey"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-card__icon-link"
+                aria-label="GitHub profilinde incele"
+                title="GitHub Profili"
+              >
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+
+            <h3 class="project-card__title">İyi Ki</h3>
+            <p class="project-card__role mono">Mobil Uygulama Geliştiricisi</p>
+
+            <ul class="project-card__list">
+              <li>Kullanıcıların sevdiklerine ait özel günleri minimalist bir takvim arayüzü ile takip etmelerini, kişiselleştirilmiş hediye notları ve anılar biriktirmelerini sağlayan mobil uygulamayı uçtan uca geliştirdim.</li>
+              <li>Flutter SDK kullanarak platformlar arası (Cross-Platform) performanslı yapı kurdum; veri senkronizasyonu ve kullanıcı doğrulama için Google Play Games Services (Saved Games) entegrasyonu sağladım.</li>
+              <li>&ldquo;Security by Design&rdquo; prensiplerini benimseyerek verilerin yalnızca yerel depolamada ve kullanıcı kontrolündeki güvenli bulut alanlarında tutulmasını sağlayan mimari kurguladım.</li>
+              <li>Aydınlık/Karanlık mod, özel bildirim sesleri, promosyon kodu tabanlı Premium yetkilendirme sistemi ve yerel bildirim (Local Notifications) entegrasyonlarını tamamlayarak Google Play Store yayınlanma süreçlerini yönettim.</li>
+            </ul>
+
+            <ul class="tag-list project-card__tags">
+              <li class="tag">Flutter</li>
+              <li class="tag">Cross-Platform</li>
+              <li class="tag">Google Play Games Services</li>
+              <li class="tag">Security by Design</li>
+              <li class="tag">UI/UX</li>
+              <li class="tag">Local Notifications</li>
+            </ul>
+          </article>
+
+          <!-- Proje 2: CampusHub -->
+          <article class="project-card reveal" data-categories="product management">
+            <div class="project-card__top">
+              <div>
+                <span class="mono project-card__date">11/2025 – 12/2025</span>
+                <span class="mono project-card__type">Girişim Projesi</span>
+              </div>
+              <a
+                href="https://github.com/VehbiBey"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-card__icon-link"
+                aria-label="GitHub profilinde incele"
+                title="GitHub Profili"
+              >
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+
+            <h3 class="project-card__title">CampusHub</h3>
+            <p class="project-card__role mono">Kurucu &amp; Ürün Yöneticisi</p>
+
+            <ul class="project-card__list">
+              <li>Üniversite öğrencilerinin kampüs içi etkinlikleri tek bir platformdan, anlık olarak takip edebilmesini sağlayan CampusHub projesinin fikir, araştırma ve projelendirme süreçlerini uçtan uca yürüttüm.</li>
+              <li>Projenin pazar araştırmasını, hedef kitle analizini ve stratejik planlamasını yaparak uygulamanın temel gereksinimlerini (MVP) belirledim.</li>
+              <li>Girişimin vizyonunu potansiyel kullanıcılara ve paydaşlara aktarmak amacıyla detaylı tanıtım video senaryoları ve sunum materyalleri kurguladım.</li>
+            </ul>
+
+            <ul class="tag-list project-card__tags">
+              <li class="tag">Ürün Yönetimi</li>
+              <li class="tag">MVP</li>
+              <li class="tag">Pazar Araştırması</li>
+              <li class="tag">Stratejik Planlama</li>
+            </ul>
+          </article>
+
+          <!-- Proje 3: Geçmişten Sahnelenen Miras -->
+          <article class="project-card reveal" data-categories="management">
+            <div class="project-card__top">
+              <div>
+                <span class="mono project-card__date">30/04/2025</span>
+                <span class="mono project-card__type">ÜNİDES 2. Dönem Projesi</span>
+              </div>
+              <span class="project-card__icon-static" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+              </span>
+            </div>
+
+            <h3 class="project-card__title">&ldquo;Geçmişten Sahnelenen Miras&rdquo; Tiyatro Gösterisi</h3>
+            <p class="project-card__role mono">Proje Koordinatörü</p>
+
+            <ul class="project-card__list">
+              <li>ÜNİDES 2. Dönem destek programı kapsamında projenin konseptini, başvuru metnini ve bütçe/kaynak planlamasını sıfırdan kaleme alarak onay sürecini başarıyla tamamladım.</li>
+              <li>Tiyatro gösterisinin uçtan uca tüm operasyonel koordinasyonunu üstlenerek; ekip seçimi, prova takvimlerinin yönetimi ve sahne arkası lojistik süreçlerine liderlik ettim.</li>
+              <li>Projenin idari yöneticiliğinin yanı sıra oyuncu kadrosunda da bizzat sahne alarak, projenin sanatsal icrasına ve kültürel mirasın izleyiciye aktarılmasına doğrudan katkı sundum.</li>
+              <li>Hem masa başı planlama hem de sahne üstü kriz yönetimi becerilerimi eş zamanlı kullanarak geniş katılımlı bir sanat etkinliğinin başarıyla sergilenmesini sağladım.</li>
+            </ul>
+
+            <ul class="tag-list project-card__tags">
+              <li class="tag">Proje Yönetimi</li>
+              <li class="tag">Operasyonel Koordinasyon</li>
+              <li class="tag">Bütçe Planlama</li>
+              <li class="tag">Kriz Yönetimi</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. SEMİNERLER & SERTİFİKALAR -->
+    <section class="section" id="sertifikalar">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">05</span>
+          <h2 class="section-title">Seminerler &amp; Sertifikalar</h2>
+          <span class="section-tag mono">8 KAYIT</span>
+        </div>
+
+        <div class="cert-table reveal" role="list">
+          <div class="cert-row" role="listitem">
+            <span class="cert-row__year mono">2026</span>
+            <span class="cert-row__title">C# Programlama Dili Her Seviyeye Hitap Eden Eğitim Seti</span>
+            <span class="cert-row__issuer mono">Udemy</span>
+          </div>
+          <div class="cert-row" role="listitem">
+            <span class="cert-row__year mono">2026</span>
+            <span class="cert-row__title">Modern Web Geliştirme Kursu | Sıfırdan İleri Seviye</span>
+            <span class="cert-row__issuer mono">Udemy</span>
+          </div>
+          <div class="cert-row" role="listitem">
+            <span class="cert-row__year mono">2026</span>
+            <span class="cert-row__title">Siber Güvenlikte Linux İşletim Sistemleri</span>
+            <span class="cert-row__issuer mono">BTK Akademi</span>
+          </div>
+          <div class="cert-row" role="listitem">
+            <span class="cert-row__year mono">2026</span>
+            <span class="cert-row__title">Siber Güvenliğe Giriş</span>
+            <span class="cert-row__issuer mono">BTK Akademi</span>
+          </div>
+          <div class="cert-row" role="listitem">
+            <span class="cert-row__year mono">2026</span>
+            <span class="cert-row__title">Uygulamalarla SQL Server Öğreniyorum: A&rsquo;dan Z&rsquo;ye</span>
+            <span class="cert-row__issuer mono">BTK Akademi</span>
+          </div>
+          <div class="cert-row" role="listitem">
+            <span class="cert-row__year mono">2026</span>
+            <span class="cert-row__title">Güvenlik Duvarına Giriş</span>
+            <span class="cert-row__issuer mono">BTK Akademi</span>
+          </div>
+          <div class="cert-row" role="listitem">
+            <span class="cert-row__year mono">2023</span>
+            <span class="cert-row__title">101: HTML Sertifikası</span>
+            <span class="cert-row__issuer mono">Geleceği Yazanlar</span>
+          </div>
+          <div class="cert-row" role="listitem">
+            <span class="cert-row__year mono">2023</span>
+            <span class="cert-row__title">201: HTML5 &amp; CSS Sertifikası</span>
+            <span class="cert-row__issuer mono">Geleceği Yazanlar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. İLETİŞİM -->
+    <section class="section section--contact" id="iletisim">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">06</span>
+          <h2 class="section-title">İletişim</h2>
+          <span class="section-tag mono">DOĞRUDAN ERİŞİM</span>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-primary reveal">
+            <p class="contact-lead">
+              Mobil uygulama geliştirme, siber güvenlik projeleri veya iş birliği fırsatları için e-posta adresimi tek tıkla kopyalayabilir ya da sosyal medya hesaplarımdan ulaşabilirsiniz.
+            </p>
+
+            <button
+              type="button"
+              class="email-box copy-email-trigger"
+              data-copy="mehvehdem@gmail.com"
+              aria-label="mehvehdem@gmail.com adresini panoya kopyala"
+            >
+              <span class="email-box__label mono">E-POSTA (KOPYALAMAK İÇİN TIKLA)</span>
+              <span class="email-box__row">
+                <span class="email-box__address">mehvehdem@gmail.com</span>
+                <span class="email-box__action mono">
+                  KOPYALA
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13"></rect>
+                    <path d="M5 15H4V4h11v1"></path>
+                  </svg>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <div class="contact-cards reveal">
+            <a href="https://github.com/VehbiBey" target="_blank" rel="noopener noreferrer" class="social-card">
+              <div class="social-card__head">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </div>
+              <span class="social-card__name">GitHub</span>
+              <span class="social-card__handle mono">github.com/VehbiBey</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/mehmet-vehbi-demir-854734289/" target="_blank" rel="noopener noreferrer" class="social-card">
+              <div class="social-card__head">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <rect x="2" y="2" width="4" height="4"></rect>
+                  <path d="M10 9h4v2a4 4 0 0 1 7 2.5V21h-4v-6.5a2 2 0 0 0-3-1.7V21h-4V9z"></path>
+                </svg>
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </div>
+              <span class="social-card__name">LinkedIn</span>
+              <span class="social-card__handle mono">mehmet-vehbi-demir</span>
+            </a>
+
+            <a href="tel:+905511313330" class="social-card">
+              <div class="social-card__head">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </div>
+              <span class="social-card__name">Telefon</span>
+              <span class="social-card__handle mono">+90 551 131 33 30</span>
+            </a>
+
+            <div class="social-card social-card--static">
+              <div class="social-card__head">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <rect x="10" y="8" width="4" height="4"></rect>
+                </svg>
+              </div>
+              <span class="social-card__name">Konum</span>
+              <span class="social-card__handle mono">Bandırma, Türkiye</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alt Bilgi (Footer) -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <span class="mono">&copy; 2026 Mehmet Vehbi Demir</span>
+        <span class="footer__sep" aria-hidden="true">/</span>
+        <span class="mono">Bandırma, Türkiye</span>
+      </div>
+      <a href="#hero" class="footer__top mono">
+        YUKARI ÇIK
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <line x1="12" y1="19" x2="12" y2="5"></line>
+          <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Keskin Köşeli Bildirim Kutusu (Toast) -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast__indicator" aria-hidden="true"></span>
+    <span class="toast__message mono" id="toast-message">E-posta panoya kopyalandı.</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

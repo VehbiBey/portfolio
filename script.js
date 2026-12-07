@@ -1,0 +1,259 @@
+/* ==========================================================================
+   Mehmet Vehbi Demir — Kişisel Portföy Etkileşimleri
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------------
+     1. Intro (Preloader) Ekranı — 1.4s + Curtain Wipe
+     ------------------------------------------------------------------------ */
+  const preloader = document.getElementById('preloader');
+  const preloaderBar = document.getElementById('preloader-bar');
+  const preloaderPercent = document.getElementById('preloader-percent');
+
+  function runPreloader() {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!preloader || prefersReduced) {
+      document.body.classList.remove('is-loading');
+      if (preloader) preloader.classList.add('is-done');
+      initRevealObserver();
+      return;
+    }
+
+    const duration = 1350; // 1.2s - 1.6s arası akıcı açılış
+    const startTime = performance.now();
+
+    function tick(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const pct = Math.round(progress * 100);
+
+      if (preloaderBar) preloaderBar.style.width = pct + '%';
+      if (preloaderPercent) preloaderPercent.textContent = String(pct).padStart(2, '0') + '%';
+
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        setTimeout(() => {
+          preloader.classList.add('is-done');
+          document.body.classList.remove('is-loading');
+          initRevealObserver();
+        }, 120);
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Scroll-Reveal (IntersectionObserver)
+     ------------------------------------------------------------------------ */
+  function initRevealObserver() {
+    const revealEls = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    revealEls.forEach((el) => observer.observe(el));
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Masaüstü Navigasyon — Sliding Underline + Scroll Spy
+     ------------------------------------------------------------------------ */
+  const desktopNav = document.getElementById('desktop-nav');
+  const navLinks = Array.from(document.querySelectorAll('.nav__link'));
+  const navUnderline = document.getElementById('nav-underline');
+  let activeLink = navLinks[0] || null;
+
+  function moveUnderline(target) {
+    if (!desktopNav || !navUnderline) return;
+    if (!target) {
+      navUnderline.style.opacity = '0';
+      return;
+    }
+    const navRect = desktopNav.getBoundingClientRect();
+    const linkRect = target.getBoundingClientRect();
+    navUnderline.style.width = linkRect.width + 'px';
+    navUnderline.style.transform = `translateX(${linkRect.left - navRect.left}px)`;
+    navUnderline.style.opacity = '1';
+  }
+
+  function setActiveNavById(sectionId) {
+    const matched = navLinks.find((link) => link.dataset.section === sectionId);
+    if (!matched) return;
+    activeLink = matched;
+    navLinks.forEach((link) => link.classList.toggle('is-active', link === matched));
+    moveUnderline(matched);
+  }
+
+  navLinks.forEach((link) => {
+    link.addEventListener('mouseenter', () => moveUnderline(link));
+    link.addEventListener('focus', () => moveUnderline(link));
+  });
+
+  if (desktopNav) {
+    desktopNav.addEventListener('mouseleave', () => moveUnderline(activeLink));
+  }
+
+  const sectionIds = navLinks.map((l) => l.dataset.section).filter(Boolean);
+  const sections = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  function updateActiveSectionOnScroll() {
+    const scrollPos = window.scrollY + 140;
+    let currentId = sectionIds[0];
+
+    for (const sec of sections) {
+      if (sec.offsetTop <= scrollPos) {
+        currentId = sec.id;
+      }
+    }
+
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+      currentId = sectionIds[sectionIds.length - 1];
+    }
+
+    setActiveNavById(currentId);
+  }
+
+  window.addEventListener('scroll', updateActiveSectionOnScroll, { passive: true });
+  window.addEventListener('resize', () => moveUnderline(activeLink));
+
+  /* ------------------------------------------------------------------------
+     4. Mobil Çekmece Menü (Staggered)
+     ------------------------------------------------------------------------ */
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileClose = document.getElementById('mobile-close');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  const mobileBackdrop = document.getElementById('mobile-backdrop');
+  const mobileLinks = document.querySelectorAll('.mobile-drawer__link');
+
+  function openMobileMenu() {
+    if (!mobileDrawer || !mobileBackdrop || !menuToggle) return;
+    mobileDrawer.classList.add('is-open');
+    mobileBackdrop.classList.add('is-open');
+    document.body.classList.add('menu-open');
+    menuToggle.setAttribute('aria-expanded', 'true');
+    mobileDrawer.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeMobileMenu() {
+    if (!mobileDrawer || !mobileBackdrop || !menuToggle) return;
+    mobileDrawer.classList.remove('is-open');
+    mobileBackdrop.classList.remove('is-open');
+    document.body.classList.remove('menu-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    mobileDrawer.setAttribute('aria-hidden', 'true');
+  }
+
+  if (menuToggle) menuToggle.addEventListener('click', openMobileMenu);
+  if (mobileClose) mobileClose.addEventListener('click', closeMobileMenu);
+  if (mobileBackdrop) mobileBackdrop.addEventListener('click', closeMobileMenu);
+  mobileLinks.forEach((link) => link.addEventListener('click', closeMobileMenu));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMobileMenu();
+  });
+
+  /* ------------------------------------------------------------------------
+     5. Proje Filtreleme
+     ------------------------------------------------------------------------ */
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('.project-card');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+
+      filterBtns.forEach((b) => {
+        const isCurrent = b === btn;
+        b.classList.toggle('is-active', isCurrent);
+        b.setAttribute('aria-selected', String(isCurrent));
+      });
+
+      projectCards.forEach((card) => {
+        const categories = (card.dataset.categories || '').split(' ');
+        const shouldShow = filter === 'all' || categories.includes(filter);
+        card.classList.toggle('is-hidden', !shouldShow);
+        if (shouldShow) {
+          card.classList.add('is-visible');
+        }
+      });
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     6. Tek Tıkla E-posta Kopyalama + Keskin Köşeli Bildirim Kutusu
+     ------------------------------------------------------------------------ */
+  const toast = document.getElementById('toast');
+  const toastMessage = document.getElementById('toast-message');
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toast || !toastMessage) return;
+    toastMessage.textContent = message;
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('is-visible');
+    }, 2600);
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (_) {
+      // Fallback aşağıda
+    }
+
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (_) {
+      ok = false;
+    }
+    document.body.removeChild(textarea);
+    return ok;
+  }
+
+  document.querySelectorAll('.copy-email-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', async () => {
+      const text = trigger.dataset.copy || 'mehvehdem@gmail.com';
+      const copied = await copyText(text);
+      showToast(copied ? `Kopyalandı: ${text}` : `E-posta: ${text}`);
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     Başlatma
+     ------------------------------------------------------------------------ */
+  window.addEventListener('DOMContentLoaded', () => {
+    runPreloader();
+    updateActiveSectionOnScroll();
+  });
+})();
