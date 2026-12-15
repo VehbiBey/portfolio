@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="180x180" href="../favicon.png" />
+  <link rel="apple-touch-icon" href="../favicon.png" />
+  <title>CampusHub — Dijital Kampüs Platformu, CRM &amp; AI İçerik Motoru | Mehmet Vehbi Demir</title>
+  <meta name="description" content="CampusHub — Üniversite toplulukları ve öğrencileri için Express.js web platformu, Tauri/React CRM masaüstü uygulaması ve Gemini AI içerik motorundan oluşan 3 modüllü kampüs ekosistemi." />
+  <link rel="canonical" href="https://mehmetvehbidemir.com.tr/projeler/campushub.html" />
+
+  <!-- Open Graph / LinkedIn Önizleme Etiketleri -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://mehmetvehbidemir.com.tr/projeler/campushub.html" />
+  <meta property="og:title" content="CampusHub — Dijital Kampüs, CRM &amp; AI İçerik Ekosistemi | Mehmet Vehbi Demir" />
+  <meta property="og:description" content="Web platformu, Tauri + React 19 CRM masaüstü uygulaması ve Gemini AI içerik motorunu birleştiren 3 depolu CampusHub ekosistemi." />
+  <meta property="og:image" content="https://mehmetvehbidemir.com.tr/assets/projects/campushub/01_web_main.png" />
+
+  <!-- X (Twitter) Kart Önizlemesi -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CampusHub — Dijital Kampüs, CRM &amp; AI İçerik Ekosistemi" />
+  <meta name="twitter:description" content="Express.js web platformu, Tauri/React CRM ve Gemini AI içerik motoru." />
+  <meta name="twitter:image" content="https://mehmetvehbidemir.com.tr/assets/projects/campushub/01_web_main.png" />
+
+  <!-- Tipografi: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('mvd-theme') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body data-page="campushub">
+  <!-- Sabit Navigasyon Çubuğu -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="../index.html" class="brand" aria-label="Mehmet Vehbi Demir Ana Sayfa">
+        <span class="brand__emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="0" y="0" width="36" height="3" fill="var(--accent)" />
+            <text x="18" y="24" text-anchor="middle" fill="var(--brand-emblem-fg)" font-family="'Space Grotesk', sans-serif" font-size="12.5" font-weight="700" letter-spacing="-0.4">MVD</text>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Mehmet Vehbi Demir</span>
+          <span class="brand__sub">SOFTWARE DEV</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="desktop-nav" aria-label="Ana Menü">
+        <ul class="nav__list">
+          <li><a href="../index.html#hakkimda" class="nav__link" data-section="hakkimda" data-i18n="nav.about">Hakkımda</a></li>
+          <li><a href="../index.html#yetkinlikler" class="nav__link" data-section="yetkinlikler" data-i18n="nav.skills">Yetkinlikler</a></li>
+          <li><a href="../index.html#deneyim" class="nav__link" data-section="deneyim" data-i18n="nav.experience">Deneyim &amp; Eğitim</a></li>
+          <li><a href="../index.html#projeler" class="nav__link is-active" data-section="projeler" data-i18n="nav.projects">Projeler</a></li>
+          <li><a href="../index.html#sertifikalar" class="nav__link" data-section="sertifikalar" data-i18n="nav.certs">Sertifikalar</a></li>
+          <li><a href="../index.html#iletisim" class="nav__link" data-section="iletisim" data-i18n="nav.contact">İletişim</a></li>
+        </ul>
+        <span class="nav__underline" id="nav-underline" aria-hidden="true"></span>
+      </nav>
+
+      <div class="header__actions">
+        <div class="control-group">
+          <button type="button" class="control-btn control-btn--lang lang-toggle-btn" aria-label="Switch language to English">
+            <span data-lang-code="tr" class="lang-active">TR</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span data-lang-code="en">EN</span>
+          </button>
+
+          <button type="button" class="control-btn control-btn--icon theme-toggle-btn" aria-label="Açık temaya geç" aria-pressed="false" title="Açık temaya geç">
+            <svg class="icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <line x1="12" y1="2" x2="12" y2="5"></line>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+              <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+              <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+              <line x1="2" y1="12" x2="5" y2="12"></line>
+              <line x1="19" y1="12" x2="22" y2="12"></line>
+              <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+              <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+            </svg>
+            <svg class="icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="control-btn control-btn--icon copy-email-trigger"
+            data-copy="mehvehdem@gmail.com"
+            aria-label="E-posta adresini kopyala: mehvehdem@gmail.com"
+            title="mehvehdem@gmail.com"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14"></rect>
+              <polyline points="3 7 12 13 21 7"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Menüyü aç"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobil Çekmece Menü -->
+  <div class="mobile-backdrop" id="mobile-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobil Menü" aria-hidden="true">
+    <div class="mobile-drawer__header">
+      <span class="mono" data-i18n="mobile.navTitle">NAVİGASYON</span>
+      <button type="button" class="mobile-drawer__close" id="mobile-close" aria-label="Menüyü kapat">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-drawer__nav">
+      <a href="../index.html#hakkimda" class="mobile-drawer__link" data-i18n-html="mobile.about"><span class="mono">01</span>Hakkımda</a>
+      <a href="../index.html#yetkinlikler" class="mobile-drawer__link" data-i18n-html="mobile.skills"><span class="mono">02</span>Yetkinlikler</a>
+      <a href="../index.html#deneyim" class="mobile-drawer__link" data-i18n-html="mobile.experience"><span class="mono">03</span>Deneyim &amp; Eğitim</a>
+      <a href="../index.html#projeler" class="mobile-drawer__link" data-i18n-html="mobile.projects"><span class="mono">04</span>Projeler</a>
+      <a href="../index.html#sertifikalar" class="mobile-drawer__link" data-i18n-html="mobile.certs"><span class="mono">05</span>Sertifikalar</a>
+      <a href="../index.html#iletisim" class="mobile-drawer__link" data-i18n-html="mobile.contact"><span class="mono">06</span>İletişim</a>
+    </nav>
+    <div class="mobile-drawer__footer">
+      <div class="mobile-drawer__controls">
+        <button type="button" class="control-btn control-btn--lang lang-toggle-btn" aria-label="Switch language to English">
+          <span data-lang-code="tr" class="lang-active">TR</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span data-lang-code="en">EN</span>
+        </button>
+
+        <button type="button" class="control-btn control-btn--theme theme-toggle-btn" aria-label="Açık temaya geç" aria-pressed="false">
+          <svg class="icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+            <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+            <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+          </svg>
+          <svg class="icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="control-btn__label">AÇIK</span>
+        </button>
+      </div>
+
+      <button type="button" class="btn btn--outline btn--full copy-email-trigger" data-copy="mehvehdem@gmail.com">
+        <span class="mono">mehvehdem@gmail.com</span>
+        <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13"></rect>
+          <path d="M5 15H4V4h11v1"></path>
+        </svg>
+      </button>
+      <div class="mobile-drawer__socials">
+        <a href="https://github.com/VehbiBey" target="_blank" rel="noopener noreferrer" class="mono">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/mehmetvehbidemir/" target="_blank" rel="noopener noreferrer" class="mono">LinkedIn ↗</a>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- PROJE HERO ALANI -->
+    <section class="hero project-hero" id="proje-ust">
+      <div class="container">
+        <a href="../index.html#projeler" class="breadcrumb">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span data-i18n="ch.back">PROJELERE DÖN</span>
+        </a>
+
+        <div class="hero__grid">
+          <div class="hero__content">
+            <div class="hero__eyebrow reveal">
+              <span class="status-square" aria-hidden="true"></span>
+              <span class="mono" data-i18n="ch.eyebrow1">PROJE // 03</span>
+              <span class="hero__divider" aria-hidden="true">//</span>
+              <span class="mono" data-i18n="ch.eyebrow2">11/2025 – 12/2025</span>
+              <span class="hero__divider" aria-hidden="true">//</span>
+              <span class="mono" data-i18n="ch.eyebrow3">3 MODÜLLÜ KAMPÜS EKOSİSTEMİ</span>
+            </div>
+
+            <h1 class="hero__title reveal" data-i18n-html="ch.titleHtml">
+              CampusHub — Dijital Kampüs,<br />
+              <span class="hero__title-accent">CRM &amp; AI İçerik Ekosistemi</span>
+            </h1>
+
+            <p class="hero__lead reveal" data-i18n="ch.lead">
+              Üniversite öğrencilerinin kampüs etkinliklerini ve topluluklarını keşfetmesini sağlayan web portalı, kulüp yöneticileri için geliştirilen Tauri/React CRM masaüstü uygulaması ve Gemini AI tabanlı içerik üretim stüdyosundan oluşan üç ayaklı ürün ekosistemi.
+            </p>
+
+            <div class="hero__actions reveal">
+              <a href="#galeri" class="btn btn--primary">
+                <span data-i18n="ch.ctaGallery">Ekran Görüntüleri &amp; Videolar</span>
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+              </a>
+              <a href="#depolar" class="btn btn--outline">
+                <span data-i18n="ch.ctaRepos">GitHub Depoları (3 Repo)</span>
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero__panel reveal" aria-label="CampusHub Teknik Özeti">
+            <div class="spec-cell">
+              <span class="spec-cell__label mono" data-i18n="ch.spec.roleLabel">ROL &amp; KAPSAM</span>
+              <span class="spec-cell__value" data-i18n="ch.spec.roleVal">Kurucu, Ürün Yöneticisi &amp; Full-Stack Geliştirici</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell__label mono" data-i18n="ch.spec.archLabel">EKOSİSTEM YAPISI</span>
+              <span class="spec-cell__value" data-i18n="ch.spec.archVal">3 GitHub Deposu: Web + CRM + Content Engine</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell__label mono" data-i18n="ch.spec.stackLabel">ÇEKİRDEK YIĞIN</span>
+              <span class="spec-cell__value">TypeScript, React 19, Tauri v2, Node.js, Express, Gemini AI</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell__label mono" data-i18n="ch.spec.outLabel">ÇIKTILAR</span>
+              <span class="spec-cell__value" data-i18n="ch.spec.outVal">6 Web/AI Ekranı • 2 Masaüstü Uygulaması • 2 Tanıtım Videosu</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. EKOSİSTEM MİMARİSİ -->
+    <section class="section" id="mimari">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">01</span>
+          <h2 class="section-title" data-i18n="ch.arch.title">Ekosistem Mimarisi &amp; Modüller</h2>
+          <span class="section-tag mono" data-i18n="ch.arch.tag">3 DEPOLU YAPI</span>
+        </div>
+
+        <div class="project-highlights">
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono skill-card__code" data-i18n="ch.arch.1.code">DEPO // 01</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="9" y1="21" x2="9" y2="9"></line>
+              </svg>
+            </div>
+            <h3 class="skill-card__title" data-i18n="ch.arch.1.title">CampusHub Web &amp; REST API</h3>
+            <p class="project-card__desc skill-card__desc" data-i18n-html="ch.arch.1.descHtml">
+              Öğrenci tarafı web portalı; HTML5, Bootstrap 5 ve Vanilla JS arayüzünü Node.js/Express API (<code>/api/signup</code>, <code>/api/events</code>, <code>/api/registrations</code>, <code>/api/profile</code>) ile birleştirir. JWT, bcrypt ve helmet güvenliğiyle Keşfet takvimi, Topluluklar ve Kişisel Hub (Hubım) sayfalarını sunar.
+            </p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono skill-card__code" data-i18n="ch.arch.2.code">DEPO // 02</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </div>
+            <h3 class="skill-card__title" data-i18n="ch.arch.2.title">CampusHub CRM (Tauri Masaüstü)</h3>
+            <p class="project-card__desc skill-card__desc" data-i18n="ch.arch.2.desc">
+              Kulüp yöneticileri ve organizatörler için React 19, TypeScript, Recharts ve Tauri v2 ile geliştirilen masaüstü yönetim paneli. KPI kartları, öğrenci/kulüp yönetimi, SQL şema &amp; analiz sorguları, churn (ayrılma) riski uyarıları, oyunlaştırma görünümü ve Gemini AI sohbet/görsel araçlarını barındırır.
+            </p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono skill-card__code" data-i18n="ch.arch.3.code">DEPO // 03</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <h3 class="skill-card__title" data-i18n="ch.arch.3.title">CampusHub Content Engine (HubAI)</h3>
+            <p class="project-card__desc skill-card__desc" data-i18n="ch.arch.3.desc">
+              Google Gemini API kullanan yapay zeka destekli içerik ve görsel tasarım stüdyosu. Etkinlik adı, hedef kitle, tarih ve amaç bilgilerini alarak saniyeler içinde duyuru ve sosyal medya metinleri üretir; dahili sohbet asistanı ve Tauri Windows masaüstü kurulum paketi (.exe) ile dağıtılmıştır.
+            </p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono skill-card__code" data-i18n="ch.arch.4.code">ANALİTİK // 04</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"></path>
+              </svg>
+            </div>
+            <h3 class="skill-card__title" data-i18n="ch.arch.4.title">Veri Odaklı Kampüs Stratejisi &amp; EDA</h3>
+            <p class="project-card__desc skill-card__desc" data-i18n-html="ch.arch.4.descHtml">
+              <code>student_engagement.csv</code> veri seti üzerinde keşifsel veri analizi (EDA) ve öğrenci bağlılığı/churn modellemesi ile beslenen ürün stratejisi. MVP kapsamı, pazar araştırması ve kullanıcı segmentasyonu ile kampüs içi etkileşim darboğazlarını hedef alır.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. GERÇEK EKRAN GÖRÜNTÜLERİ -->
+    <section class="section" id="galeri">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">02</span>
+          <h2 class="section-title" data-i18n="ch.gal.title">Ekran Görüntüleri &amp; Arayüzler</h2>
+          <span class="section-tag mono" data-i18n="ch.gal.tag">06 GÖRSEL • CANLI RENDER</span>
+        </div>
+
+        <div class="showcase-list">
+          <!-- Görsel 01 -->
+          <figure class="showcase-item reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">01 / 06</span>
+                <span class="showcase-item__module" data-i18n="ch.gal.1.mod">CAMPUSHUB WEB • ANA SAYFA</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/campushub/01_web_main.png"
+                data-lightbox-title="01 / 06 — CampusHub Ana Sayfa (Kampüsün Dijital Kalbi)"
+                data-lightbox-caption="CampusHub web platformunun karşılama ekranı: Ana Sayfa, Keşfet, Topluluklar, Hubım navigasyonu, bildirim merkezi ve etkinlik keşif çağrısı."
+                data-lightbox-title-en="01 / 06 — CampusHub Landing Page (Digital Heart of Campus)"
+                data-lightbox-caption-en="CampusHub web landing interface with Home, Explore, Communities, My Hub navigation, notification badge, and event discovery CTA."
+              >
+                <span data-i18n="fb.gal.zoom">TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="showcase-item__media"
+              data-lightbox-src="../assets/projects/campushub/01_web_main.png"
+              data-lightbox-title="01 / 06 — CampusHub Ana Sayfa (Kampüsün Dijital Kalbi)"
+              data-lightbox-caption="CampusHub web platformunun karşılama ekranı: Ana Sayfa, Keşfet, Topluluklar, Hubım navigasyonu, bildirim merkezi ve etkinlik keşif çağrısı."
+              data-lightbox-title-en="01 / 06 — CampusHub Landing Page (Digital Heart of Campus)"
+              data-lightbox-caption-en="CampusHub web landing interface with Home, Explore, Communities, My Hub navigation, notification badge, and event discovery CTA."
+              aria-label="01_web_main.png görselini tam ekran incele"
+            >
+              <img
+                src="../assets/projects/campushub/01_web_main.png"
+                alt="CampusHub web platformu ana karşılama ekranı"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title" data-i18n="ch.gal.1.title">Kampüsün Dijital Kalbi — Web Platformu Ana Sayfası</h3>
+              <p class="showcase-item__desc" data-i18n="ch.gal.1.desc">
+                CampusHub web platformunun karşılama ve yönlendirme ekranı. Üst menüden Ana Sayfa, Keşfet, Topluluklar ve Hubım bölümlerine, bildirim merkezine ve ayarlara tek tıkla erişilir; öğrenciler “Etkinlikleri Keşfet” aksiyonuyla aktif kampüs takvimine geçer.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag">HTML5 &amp; Bootstrap 5</li>
+                <li class="tag" data-i18n="ch.gal.1.t2">Bildirim Merkezi</li>
+                <li class="tag" data-i18n="ch.gal.1.t3">Hızlı Navigasyon</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <!-- Görsel 02 -->
+          <figure class="showcase-item reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">02 / 06</span>
+                <span class="showcase-item__module" data-i18n="ch.gal.2.mod">CAMPUSHUB WEB • KEŞFET &amp; TAKVİM</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/campushub/02_web_kesfet.png"
+                data-lightbox-title="02 / 06 — Keşfet Ekranı, Kişisel Takvim &amp; Topluluk Keşfi"
+                data-lightbox-caption="Solda öğrenci profili ve takip/puan istatistikleri, ortada aylık interaktif etkinlik takvimi ve sağda öğrenci topluluklarını keşfetme kartları."
+                data-lightbox-title-en="02 / 06 — Explore Feed, Interactive Calendar &amp; Communities"
+                data-lightbox-caption-en="Student profile stats on the left, interactive monthly event calendar in the center, and community discovery cards on the right."
+              >
+                <span data-i18n="fb.gal.zoom">TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="showcase-item__media"
+              data-lightbox-src="../assets/projects/campushub/02_web_kesfet.png"
+              data-lightbox-title="02 / 06 — Keşfet Ekranı, Kişisel Takvim &amp; Topluluk Keşfi"
+              data-lightbox-caption="Solda öğrenci profili ve takip/puan istatistikleri, ortada aylık interaktif etkinlik takvimi ve sağda öğrenci topluluklarını keşfetme kartları."
+              data-lightbox-title-en="02 / 06 — Explore Feed, Interactive Calendar &amp; Communities"
+              data-lightbox-caption-en="Student profile stats on the left, interactive monthly event calendar in the center, and community discovery cards on the right."
+              aria-label="02_web_kesfet.png görselini tam ekran incele"
+            >
+              <img
+                src="../assets/projects/campushub/02_web_kesfet.png"
+                alt="CampusHub Keşfet sayfası, öğrenci profili, aylık takvim ve topluluk kartları"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title" data-i18n="ch.gal.2.title">Keşfet Ekranı — İnteraktif Takvim &amp; Topluluk Akışı</h3>
+              <p class="showcase-item__desc" data-i18n="ch.gal.2.desc">
+                Üç sütunlu keşif arayüzü: sol kartta aktif öğrencinin takip, takipçi ve oyunlaştırma puanı özeti; merkezde etkinlik günlerinin vurgulandığı aylık interaktif takvim; sağ sütunda ise kampüsteki kulüpleri ve başkan bilgilerini gösteren “Toplulukları Keşfet” kartları yer alır.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag" data-i18n="ch.gal.2.t1">İnteraktif Takvim</li>
+                <li class="tag" data-i18n="ch.gal.2.t2">Kulüp Rehberi</li>
+                <li class="tag" data-i18n="ch.gal.2.t3">Öğrenci Puan Sistemi</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <!-- Görsel 03 -->
+          <figure class="showcase-item reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">03 / 06</span>
+                <span class="showcase-item__module" data-i18n="ch.gal.3.mod">CAMPUSHUB WEB • TOPLULUK YÖNETİMİ</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/campushub/03_web_community.png"
+                data-lightbox-title="03 / 06 — Topluluk Etkinlikleri ve İstatistik Paneli"
+                data-lightbox-caption="Seçili topluluğun üye sayısı, toplam ve yaklaşan etkinlik KPI kartları ile Tümü/Yakında/Geçmiş filtreleri ve yeni etkinlik oluşturma paneli."
+                data-lightbox-title-en="03 / 06 — Community Events &amp; Statistics Panel"
+                data-lightbox-caption-en="Community KPIs (member count, total events, upcoming events) paired with All/Upcoming/Past filters and event creation controls."
+              >
+                <span data-i18n="fb.gal.zoom">TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="showcase-item__media"
+              data-lightbox-src="../assets/projects/campushub/03_web_community.png"
+              data-lightbox-title="03 / 06 — Topluluk Etkinlikleri ve İstatistik Paneli"
+              data-lightbox-caption="Seçili topluluğun üye sayısı, toplam ve yaklaşan etkinlik KPI kartları ile Tümü/Yakında/Geçmiş filtreleri ve yeni etkinlik oluşturma paneli."
+              data-lightbox-title-en="03 / 06 — Community Events &amp; Statistics Panel"
+              data-lightbox-caption-en="Community KPIs (member count, total events, upcoming events) paired with All/Upcoming/Past filters and event creation controls."
+              aria-label="03_web_community.png görselini tam ekran incele"
+            >
+              <img
+                src="../assets/projects/campushub/03_web_community.png"
+                alt="CampusHub topluluk istatistikleri ve etkinlik yönetim ekranı"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title" data-i18n="ch.gal.3.title">Topluluk İstatistikleri ve Etkinlik Yönetimi</h3>
+              <p class="showcase-item__desc" data-i18n="ch.gal.3.desc">
+                Kulüplerin kendi etkinliklerini yönetebildiği topluluk operasyon ekranı. Üye sayısı, toplam etkinlik ve yakında yapılacak etkinlik metriklerinin yanı sıra <code>Tümü</code> / <code>Yakında</code> / <code>Geçmiş</code> filtreleri, <code>+ Yeni Etkinlik</code> butonu, tarih-saat-salon bilgisi ve etkinlik silme/detay aksiyonları bulunur.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag" data-i18n="ch.gal.3.t1">Topluluk İstatistikleri</li>
+                <li class="tag" data-i18n="ch.gal.3.t2">Etkinlik CRUD</li>
+                <li class="tag" data-i18n="ch.gal.3.t3">Zaman Filtreleme</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <!-- Görsel 04 -->
+          <figure class="showcase-item reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">04 / 06</span>
+                <span class="showcase-item__module" data-i18n="ch.gal.4.mod">CAMPUSHUB WEB • KİŞİSEL HUB (HUBIM)</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/campushub/04_web_hubim.png"
+                data-lightbox-title="04 / 06 — Kişisel Hub (Hubım): Etkinlikler, Geri Bildirim &amp; Ödüller"
+                data-lightbox-caption="Öğrencinin katıldığı etkinlikleri, ücretli/ücretsiz filtrelerini, etkinlik sonrası geri bildirim ve ödül sekmelerini tek panelde toplayan kişisel alan."
+                data-lightbox-title-en="04 / 06 — Personal Hub (Hubım): Events, Feedback &amp; Rewards"
+                data-lightbox-caption-en="Personal student workspace uniting attended events, paid/free filters, post-event feedback submission, and rewards tabs."
+              >
+                <span data-i18n="fb.gal.zoom">TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="showcase-item__media"
+              data-lightbox-src="../assets/projects/campushub/04_web_hubim.png"
+              data-lightbox-title="04 / 06 — Kişisel Hub (Hubım): Etkinlikler, Geri Bildirim &amp; Ödüller"
+              data-lightbox-caption="Öğrencinin katıldığı etkinlikleri, ücretli/ücretsiz filtrelerini, etkinlik sonrası geri bildirim ve ödül sekmelerini tek panelde toplayan kişisel alan."
+              data-lightbox-title-en="04 / 06 — Personal Hub (Hubım): Events, Feedback &amp; Rewards"
+              data-lightbox-caption-en="Personal student workspace uniting attended events, paid/free filters, post-event feedback submission, and rewards tabs."
+              aria-label="04_web_hubim.png görselini tam ekran incele"
+            >
+              <img
+                src="../assets/projects/campushub/04_web_hubim.png"
+                alt="CampusHub kişisel hub sayfası: katıldığım etkinlikler, geri bildirim ve ödüller"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title" data-i18n="ch.gal.4.title">Kişisel Hub (Hubım) — Katılım, Geri Bildirim &amp; Ödüller</h3>
+              <p class="showcase-item__desc" data-i18n="ch.gal.4.desc">
+                Her öğrencinin kendi kampüs geçmişini takip ettiği kişisel çalışma alanı. “Katıldığım Etkinlikler”, “Geri Bildirim” ve “Ödüllerim” sekmeleri üzerinden ücretli/ücretsiz veya zaman bazlı filtreleme yapılır; her etkinlik kartında yer alan “Geri Bildirim Ver” aksiyonuyla kulüplere doğrudan değerlendirme iletilir.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag" data-i18n="ch.gal.4.t1">Katılım Geçmişi</li>
+                <li class="tag" data-i18n="ch.gal.4.t2">Geri Bildirim Döngüsü</li>
+                <li class="tag" data-i18n="ch.gal.4.t3">Ödül Takibi</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <!-- Görsel 05 -->
+          <figure class="showcase-item reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">05 / 06</span>
+                <span class="showcase-item__module" data-i18n="ch.gal.5.mod">CAMPUSHUB WEB • KİMLİK DOĞRULAMA</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/campushub/05_web_login.png"
+                data-lightbox-title="05 / 06 — Giriş ve Kayıt Portalı (JWT &amp; Kurumsal Oturum)"
+                data-lightbox-caption="Çift sütunlu giriş/kayıt deneyimi: solda platform metrikleri ve değer önerisi, sağda e-posta/şifre ve Google/Microsoft tek tıkla giriş seçenekleri."
+                data-lightbox-title-en="05 / 06 — Sign In &amp; Registration Portal"
+                data-lightbox-caption-en="Split-screen authentication view pairing platform value props on the left with email/password and Google/Microsoft sign-in flows on the right."
+              >
+                <span data-i18n="fb.gal.zoom">TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="showcase-item__media"
+              data-lightbox-src="../assets/projects/campushub/05_web_login.png"
+              data-lightbox-title="05 / 06 — Giriş ve Kayıt Portalı (JWT &amp; Kurumsal Oturum)"
+              data-lightbox-caption="Çift sütunlu giriş/kayıt deneyimi: solda platform metrikleri ve değer önerisi, sağda e-posta/şifre ve Google/Microsoft tek tıkla giriş seçenekleri."
+              data-lightbox-title-en="05 / 06 — Sign In &amp; Registration Portal"
+              data-lightbox-caption-en="Split-screen authentication view pairing platform value props on the left with email/password and Google/Microsoft sign-in flows on the right."
+              aria-label="05_web_login.png görselini tam ekran incele"
+            >
+              <img
+                src="../assets/projects/campushub/05_web_login.png"
+                alt="CampusHub bölünmüş ekran giriş ve kayıt portalı"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title" data-i18n="ch.gal.5.title">Bölünmüş Ekran Giriş &amp; Kayıt Portalı</h3>
+              <p class="showcase-item__desc" data-i18n="ch.gal.5.desc">
+                Express API üzerindeki JWT ve bcrypt doğrulamasına bağlanan giriş ve kayıt ekranı. Sol panelde kampüs ölçeğindeki kullanıcı, topluluk ve etkinlik vizyonu; sağ panelde ise üniversite e-postasıyla giriş/kayıt sekmeleri, “Beni Hatırla” ve Google / Microsoft kurumsal hesap seçenekleri sunulur.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag">JWT &amp; bcrypt</li>
+                <li class="tag" data-i18n="ch.gal.5.t2">Üniversite E-Posta Doğrulaması</li>
+                <li class="tag">Google / Microsoft SSO UX</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <!-- Görsel 06 -->
+          <figure class="showcase-item reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">06 / 06</span>
+                <span class="showcase-item__module" data-i18n="ch.gal.6.mod">CONTENT ENGINE • HUBAI STÜDYOSU</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/campushub/06_content_engine.png"
+                data-lightbox-title="06 / 06 — CampusHub HubAI (Content Engine) Yapay Zeka Stüdyosu"
+                data-lightbox-caption="React 19 + Tauri v2 + Gemini API tabanlı içerik motoru: solda etkinlik parametre formu, sağda üretilen metin çıktısı ve üst sekmede Görsel Tasarım aracı."
+                data-lightbox-title-en="06 / 06 — CampusHub HubAI (Content Engine) Studio"
+                data-lightbox-caption-en="React 19 + Tauri v2 + Gemini API content studio: event parameter form on the left, live generated output on the right, and Visual Design tab."
+              >
+                <span data-i18n="fb.gal.zoom">TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="showcase-item__media"
+              data-lightbox-src="../assets/projects/campushub/06_content_engine.png"
+              data-lightbox-title="06 / 06 — CampusHub HubAI (Content Engine) Yapay Zeka Stüdyosu"
+              data-lightbox-caption="React 19 + Tauri v2 + Gemini API tabanlı içerik motoru: solda etkinlik parametre formu, sağda üretilen metin çıktısı ve üst sekmede Görsel Tasarım aracı."
+              data-lightbox-title-en="06 / 06 — CampusHub HubAI (Content Engine) Studio"
+              data-lightbox-caption-en="React 19 + Tauri v2 + Gemini API content studio: event parameter form on the left, live generated output on the right, and Visual Design tab."
+              aria-label="06_content_engine.png görselini tam ekran incele"
+            >
+              <img
+                src="../assets/projects/campushub/06_content_engine.png"
+                alt="CampusHub HubAI İçerik Sihirbazı ve Görsel Tasarım arayüzü"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title" data-i18n="ch.gal.6.title">CampusHub HubAI — Yapay Zeka İçerik &amp; Görsel Motoru</h3>
+              <p class="showcase-item__desc" data-i18n="ch.gal.6.desc">
+                <code>CampusHub-Content-Engine</code> deposunda geliştirilen, Google Gemini API destekli masaüstü/web stüdyosu. Kulüp yöneticileri Etkinlik Adı, Hedef Kitle, Tarih &amp; Yer, Konu ve Özel Notlar alanlarını doldurup “İçerikleri Oluştur” butonuna bastığında platforma uygun profesyonel duyuru metinleri ve görsel tasarım çıktıları üretilir; sağ alt köşedeki sohbet asistanı ise anlık revizyonlar için hazır bekler.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag">React 19 &amp; TypeScript</li>
+                <li class="tag">Google Gemini API</li>
+                <li class="tag">Tauri v2 Desktop</li>
+                <li class="tag" data-i18n="ch.gal.6.t4">Görsel Tasarım &amp; ChatBot</li>
+              </ul>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. MASAÜSTÜ UYGULAMA TANITIM VİDEOLARI -->
+    <section class="section" id="videolar">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">03</span>
+          <h2 class="section-title" data-i18n="ch.vid.title">Tanıtım &amp; Demo Videoları</h2>
+          <span class="section-tag mono" data-i18n="ch.vid.tag">02 VİDEO • MASAÜSTÜ UYGULAMALARI</span>
+        </div>
+
+        <div class="showcase-list">
+          <!-- Video 01: CampusHub CRM -->
+          <figure class="showcase-item reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">VIDEO // 01</span>
+                <span class="showcase-item__module" data-i18n="ch.vid.1.mod">CAMPUSHUB CRM • TAURİ MASAÜSTÜ UYGULAMASI</span>
+              </div>
+              <a
+                href="https://github.com/VehbiBey/CampusHub-CRM-"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="showcase-item__zoom mono"
+              >
+                <span>GITHUB</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+            <div class="showcase-item__video-wrap">
+              <video
+                controls
+                preload="metadata"
+                playsinline
+                src="https://media.githubusercontent.com/media/VehbiBey/CampusHub-CRM-/main/CampusHub_CRM_Tan%C4%B1t%C4%B1m_Videosu%20.mp4"
+              ></video>
+            </div>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title" data-i18n="ch.vid.1.title">CampusHub CRM — Öğrenci, Kulüp &amp; Churn Analitiği Tanıtımı</h3>
+              <p class="showcase-item__desc" data-i18n="ch.vid.1.desc">
+                <code>CampusHub-CRM-</code> deposundaki Tauri + React 19 masaüstü uygulamasının canlı demo videosu. Üst düzey KPI özetleri, Recharts grafikleri, kulüp ve öğrenci detay ekranları, ayrılma (churn) riski uyarıları, oyunlaştırma görünümü, raporlama ve Gemini AI sohbet/görsel asistanının gerçek çalışma akışını gösterir.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag">React 19 &amp; Vite</li>
+                <li class="tag">Tauri v2</li>
+                <li class="tag">Recharts</li>
+                <li class="tag">SQL &amp; Gemini AI</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <!-- Video 02: CampusHub Content Engine -->
+          <figure class="showcase-item reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">VIDEO // 02</span>
+                <span class="showcase-item__module" data-i18n="ch.vid.2.mod">CAMPUSHUB CONTENT ENGINE • HUBAI TANITIMI</span>
+              </div>
+              <a
+                href="https://github.com/VehbiBey/CampusHub-Content-Engine"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="showcase-item__zoom mono"
+              >
+                <span>GITHUB</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+            <div class="showcase-item__video-wrap">
+              <video
+                controls
+                preload="metadata"
+                playsinline
+                poster="../assets/projects/campushub/06_content_engine.png"
+                src="https://media.githubusercontent.com/media/VehbiBey/CampusHub-Content-Engine/main/CampusHub_Content_Engine_Tan%C4%B1t%C4%B1m_Videosu.mp4"
+              ></video>
+            </div>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title" data-i18n="ch.vid.2.title">CampusHub Content Engine — Yapay Zeka İçerik Üretimi Tanıtımı</h3>
+              <p class="showcase-item__desc" data-i18n="ch.vid.2.desc">
+                <code>CampusHub-Content-Engine</code> deposundaki HubAI masaüstü uygulamasının kullanım demosu. Tek etkinlik formundan çok kanallı duyuru metinleri oluşturmayı, görsel tasarım araçlarını ve entegre Gemini sohbet asistanını uçtan uca sergiler.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag">Google Gemini API</li>
+                <li class="tag">TypeScript</li>
+                <li class="tag">Tauri Windows (.exe)</li>
+              </ul>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. GITHUB DEPOLARI & TEKNOLOJİ YIĞINI -->
+    <section class="section section--contact" id="depolar">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">04</span>
+          <h2 class="section-title" data-i18n="ch.tech.title">GitHub Depoları &amp; Teknoloji Yığını</h2>
+          <span class="section-tag mono" data-i18n="ch.tech.tag">KAYNAK KODLAR</span>
+        </div>
+
+        <div class="repo-links-grid reveal">
+          <a href="https://github.com/VehbiBey/CampusHub-" target="_blank" rel="noopener noreferrer" class="repo-card">
+            <div class="repo-card__head mono">
+              <span>REPO // 01</span>
+              <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </div>
+            <h3 class="repo-card__name">CampusHub-</h3>
+            <p class="repo-card__desc" data-i18n="ch.repo.1.desc">Öğrenci web portalı, Keşfet &amp; Hubım arayüzleri, Express.js REST API, JWT/bcrypt doğrulama ve veri analizi.</p>
+          </a>
+
+          <a href="https://github.com/VehbiBey/CampusHub-CRM-" target="_blank" rel="noopener noreferrer" class="repo-card">
+            <div class="repo-card__head mono">
+              <span>REPO // 02</span>
+              <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </div>
+            <h3 class="repo-card__name">CampusHub-CRM-</h3>
+            <p class="repo-card__desc" data-i18n="ch.repo.2.desc">React 19, TypeScript, Recharts, SQL şemaları, oyunlaştırma ve Gemini AI özellikli Tauri masaüstü CRM.</p>
+          </a>
+
+          <a href="https://github.com/VehbiBey/CampusHub-Content-Engine" target="_blank" rel="noopener noreferrer" class="repo-card">
+            <div class="repo-card__head mono">
+              <span>REPO // 03</span>
+              <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </div>
+            <h3 class="repo-card__name">CampusHub-Content-Engine</h3>
+            <p class="repo-card__desc" data-i18n="ch.repo.3.desc">Etkinliklerden otomatik duyuru ve görsel üreten, Tauri v2 ile paketlenmiş Gemini AI içerik motoru.</p>
+          </a>
+        </div>
+
+        <ul class="tag-list reveal">
+          <li class="tag tag--accent">TypeScript</li>
+          <li class="tag tag--accent">React 19</li>
+          <li class="tag tag--accent">Tauri v2</li>
+          <li class="tag tag--accent">Node.js &amp; Express.js</li>
+          <li class="tag tag--accent">Google Gemini API</li>
+          <li class="tag">HTML5 &amp; CSS3</li>
+          <li class="tag">Bootstrap 5</li>
+          <li class="tag">Recharts</li>
+          <li class="tag">SQL &amp; EDA</li>
+          <li class="tag">JWT &amp; bcrypt</li>
+          <li class="tag">Vite</li>
+          <li class="tag" data-i18n="proj.3.tag1">Ürün Yönetimi</li>
+          <li class="tag" data-i18n="proj.3.tag2">MVP</li>
+        </ul>
+
+        <div class="project-footer-nav reveal">
+          <a href="../index.html#projeler" class="btn btn--outline">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span data-i18n="fb.nav.back">Tüm Projelere Dön</span>
+          </a>
+
+          <a href="../index.html#iletisim" class="btn btn--primary">
+            <span data-i18n="fb.nav.contact">Proje Hakkında İletişime Geç</span>
+            <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alt Bilgi (Footer) -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <span class="mono">&copy; 2026 Mehmet Vehbi Demir</span>
+        <span class="footer__sep" aria-hidden="true">/</span>
+        <span class="mono" data-i18n="footer.location">Balıkesir / Bandırma</span>
+      </div>
+      <a href="#proje-ust" class="footer__top mono">
+        <span data-i18n="footer.top">YUKARI ÇIK</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <line x1="12" y1="19" x2="12" y2="5"></line>
+          <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Tam Ekran Görsel İnceleme (Lightbox) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+    <div class="lightbox__dialog">
+      <div class="lightbox__header">
+        <div class="lightbox__meta">
+          <span class="lightbox__counter mono" id="lightbox-counter">01 / 06</span>
+          <h3 class="lightbox__title" id="lightbox-title">Ekran Görüntüsü</h3>
+        </div>
+        <div class="lightbox__controls">
+          <button type="button" class="lightbox__btn" id="lightbox-prev" aria-label="Önceki görsel">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="lightbox__btn" id="lightbox-next" aria-label="Sonraki görsel">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="lightbox__btn" id="lightbox-close" aria-label="Önizlemeyi kapat">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox__stage">
+        <img id="lightbox-image" src="" alt="" />
+      </div>
+      <div class="lightbox__footer" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Keskin Köşeli Bildirim Kutusu (Toast) -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast__indicator" aria-hidden="true"></span>
+    <span class="toast__message mono" id="toast-message">E-posta panoya kopyalandı.</span>
+  </div>
+
+  <script src="../i18n.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

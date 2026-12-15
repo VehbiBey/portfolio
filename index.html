@@ -673,19 +673,19 @@
           </article>
 
           <!-- Proje 3: CampusHub -->
-          <article class="project-card reveal" data-categories="product management">
+          <article class="project-card project-card--clickable reveal" data-categories="backend product management">
             <div class="project-card__top">
               <div>
                 <span class="mono project-card__date" data-i18n="proj.3.date">11/2025 – 12/2025</span>
-                <span class="mono project-card__type" data-i18n="proj.3.type">Girişim Projesi</span>
+                <span class="mono project-card__type" data-i18n="proj.3.type">Girişim &amp; 3 Modüllü Ekosistem</span>
               </div>
               <a
-                href="https://github.com/VehbiBey"
+                href="https://github.com/VehbiBey/CampusHub-"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="project-card__icon-link"
-                aria-label="GitHub profilinde incele"
-                title="GitHub Profili"
+                aria-label="CampusHub GitHub deposunu incele"
+                title="GitHub: VehbiBey/CampusHub-"
               >
                 <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
                   <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -694,21 +694,42 @@
               </a>
             </div>
 
-            <h3 class="project-card__title" data-i18n="proj.3.title">CampusHub</h3>
-            <p class="project-card__role mono" data-i18n="proj.3.role">Kurucu &amp; Ürün Yöneticisi</p>
+            <div class="project-card__media">
+              <img
+                src="assets/projects/campushub/01_web_main.png"
+                alt="CampusHub — Kampüsün Dijital Kalbi web platformu ana sayfası"
+                loading="lazy"
+              />
+              <span class="project-card__media-badge mono" data-i18n="proj.3.badge">3 REPO • 06 GÖRSEL &amp; 2 VİDEO</span>
+            </div>
+
+            <h3 class="project-card__title">
+              <a href="projeler/campushub.html" class="project-card__title-link" data-i18n="proj.3.title">CampusHub</a>
+            </h3>
+            <p class="project-card__role mono" data-i18n="proj.3.role">Kurucu, Ürün Yöneticisi &amp; Full-Stack Geliştirici</p>
 
             <ul class="project-card__list">
-              <li data-i18n="proj.3.li1">Üniversite öğrencilerinin kampüs içi etkinlikleri tek bir platformdan, anlık olarak takip edebilmesini sağlayan CampusHub projesinin fikir, araştırma ve projelendirme süreçlerini uçtan uca yürüttüm.</li>
-              <li data-i18n="proj.3.li2">Projenin pazar araştırmasını, hedef kitle analizini ve stratejik planlamasını yaparak uygulamanın temel gereksinimlerini (MVP) belirledim.</li>
-              <li data-i18n="proj.3.li3">Girişimin vizyonunu potansiyel kullanıcılara ve paydaşlara aktarmak amacıyla detaylı tanıtım video senaryoları ve sunum materyalleri kurguladım.</li>
+              <li data-i18n="proj.3.li1">Üniversite öğrencilerinin kampüs etkinliklerini, topluluklarını ve kişisel takvimlerini tek merkezde takip edebilmesi için Express.js REST API, JWT/bcrypt kimlik doğrulama ve interaktif keşif/hubım sayfalarından oluşan CampusHub web platformunu geliştirdim.</li>
+              <li data-i18n="proj.3.li2">Kulüp ve topluluk yöneticileri için React 19, TypeScript, Recharts, SQL analitiği ve Gemini AI entegrasyonlu Tauri v2 masaüstü CRM uygulamasını (öğrenci churn riski tahmini, KPI takibi ve oyunlaştırma) kurguladım.</li>
+              <li data-i18n="proj.3.li3">Google Gemini API kullanarak etkinlik bilgilerinden saniyeler içinde sosyal medya metni ve görsel üreten Tauri v2 tabanlı CampusHub Content Engine (HubAI) masaüstü stüdyosunu geliştirip Windows kurulum paketi ve tanıtım videolarını hazırladım.</li>
             </ul>
 
             <ul class="tag-list project-card__tags">
+              <li class="tag">Node.js &amp; Express</li>
+              <li class="tag">React 19 &amp; TypeScript</li>
+              <li class="tag">Tauri v2</li>
+              <li class="tag">Gemini AI</li>
+              <li class="tag">Recharts &amp; SQL</li>
               <li class="tag" data-i18n="proj.3.tag1">Ürün Yönetimi</li>
-              <li class="tag" data-i18n="proj.3.tag2">MVP</li>
-              <li class="tag" data-i18n="proj.3.tag3">Pazar Araştırması</li>
-              <li class="tag" data-i18n="proj.3.tag4">Stratejik Planlama</li>
             </ul>
+
+            <div class="project-card__cta mono" aria-hidden="true">
+              <span data-i18n="proj.3.cta">Detaylı İncele, Ekran Görüntüleri &amp; Videolar</span>
+              <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </div>
           </article>
 
           <!-- Proje 4: Geçmişten Sahnelenen Miras -->
@@ -778,6 +799,46 @@
               <li class="tag" data-i18n="proj.4.tag3">Bütçe Planlama</li>
               <li class="tag" data-i18n="proj.4.tag4">Kriz Yönetimi</li>
             </ul>
+
+            <div class="project-doc-card">
+              <div class="project-doc-card__info">
+                <span class="project-doc-card__icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                  </svg>
+                </span>
+                <div>
+                  <span class="project-doc-card__badge mono" data-i18n="proj.4.docBadge">RESMİ BELGE &amp; KANIT • PDF (20 SAYFA)</span>
+                  <h4 class="project-doc-card__title" data-i18n="proj.4.docTitle">T.C. Gençlik ve Spor Bakanlığı — ÜNİDES Proje Sonuç Raporu</h4>
+                  <p class="project-doc-card__meta" data-i18n="proj.4.docMeta">200 Katılımcı (100 Kadın, 100 Erkek) • Mehmet Akif Ersoy Konferans Salonu • Sahne Fotoğrafları &amp; Uygulama Raporu</p>
+                </div>
+              </div>
+              <div class="project-doc-card__actions">
+                <a
+                  href="assets/projects/gecmisten-sahnelenen-miras/unides-proje-sonuc-raporu.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--sm btn--primary"
+                >
+                  <span data-i18n="proj.4.docView">Raporu Görüntüle</span>
+                  <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </a>
+                <a
+                  href="assets/projects/gecmisten-sahnelenen-miras/unides-proje-sonuc-raporu.pdf"
+                  download="UNIDES-Gecmisten-Sahnelenen-Miras-Sonuc-Raporu.pdf"
+                  class="btn btn--sm btn--outline"
+                  data-i18n="proj.4.docDownload"
+                >
+                  PDF İndir
+                </a>
+              </div>
+            </div>
 
             <a
               href="https://www.youtube.com/watch?v=0yWH_kYe4tQ&t=4s"

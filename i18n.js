@@ -10,6 +10,7 @@
   const EN = {
     'meta.title.home': 'Mehmet Vehbi Demir — Software Developer | Backend, Mobile & Automation',
     'meta.title.faturaBot': 'Fatura Noktası — Trendyol Invoice & Mikro Portal Automation | Mehmet Vehbi Demir',
+    'meta.title.campushub': 'CampusHub — Digital Campus Platform, CRM & AI Content Engine | Mehmet Vehbi Demir',
 
     'nav.about': 'About',
     'nav.skills': 'Skills',
@@ -142,16 +143,16 @@
     'proj.2.li4': 'Completed light/dark themes, custom notification sounds, promo-code-based Premium entitlements, and Local Notifications, and managed Google Play Store release workflows.',
 
     'proj.3.date': '11/2025 – 12/2025',
-    'proj.3.type': 'Venture Project',
+    'proj.3.type': 'Venture & 3-Module Ecosystem',
+    'proj.3.badge': '3 REPOS • 06 IMAGES & 2 VIDEOS',
     'proj.3.title': 'CampusHub',
-    'proj.3.role': 'Founder & Product Manager',
-    'proj.3.li1': 'Led end-to-end ideation, research, and project scoping for CampusHub, a unified platform enabling university students to discover and track campus events in real time.',
-    'proj.3.li2': 'Conducted market research, target audience analysis, and strategic planning to define the application’s core MVP requirements.',
-    'proj.3.li3': 'Produced detailed promotional video scripts and pitch materials to communicate the venture’s vision to prospective users and stakeholders.',
+    'proj.3.role': 'Founder, Product Manager & Full-Stack Developer',
+    'proj.3.li1': 'Built the CampusHub web platform enabling students to discover campus events, communities, and personal calendars via an Express.js REST API, JWT/bcrypt authentication, and interactive Explore/Hubım views.',
+    'proj.3.li2': 'Engineered the Tauri v2 desktop CRM application for club leaders using React 19, TypeScript, Recharts, SQL analytics, student churn-risk prediction, KPI dashboards, and Gemini AI integration.',
+    'proj.3.li3': 'Created the CampusHub Content Engine (HubAI) desktop studio powered by Google Gemini API to generate event announcements and visual assets in seconds, complete with Windows installer packaging and demo videos.',
     'proj.3.tag1': 'Product Management',
     'proj.3.tag2': 'MVP',
-    'proj.3.tag3': 'Market Research',
-    'proj.3.tag4': 'Strategic Planning',
+    'proj.3.cta': 'View Details, Screenshots & Demo Videos',
 
     'proj.4.date': '30/04/2025',
     'proj.4.type': 'ÜNİDES 2nd Term Project',
@@ -168,6 +169,11 @@
     'proj.4.tag3': 'Budget Planning',
     'proj.4.tag4': 'Crisis Management',
     'proj.4.cta': 'Watch 4K Full Recording on YouTube',
+    'proj.4.docBadge': 'OFFICIAL DOCUMENT & PROOF • PDF (20 PAGES)',
+    'proj.4.docTitle': 'Ministry of Youth & Sports — ÜNİDES Project Final Report',
+    'proj.4.docMeta': '200 Participants (100 Female, 100 Male) • Mehmet Akif Ersoy Conference Hall • Stage Photos & Implementation Report',
+    'proj.4.docView': 'View Report',
+    'proj.4.docDownload': 'Download PDF',
 
     'certs.title': 'Seminars & Certificates',
     'certs.tag': '8 RECORDS',
@@ -275,6 +281,92 @@
     'fb.tech.tag': 'TECH STACK',
     'fb.nav.back': 'Back to All Projects',
     'fb.nav.contact': 'Contact About Project',
+
+    /* CampusHub Detay Sayfası */
+    'ch.back': 'BACK TO PROJECTS',
+    'ch.eyebrow1': 'PROJECT // 03',
+    'ch.eyebrow2': '11/2025 – 12/2025',
+    'ch.eyebrow3': '3-MODULE CAMPUS ECOSYSTEM',
+    'ch.titleHtml': 'CampusHub — Digital Campus,<br /><span class="hero__title-accent">CRM &amp; AI Content Ecosystem</span>',
+    'ch.lead': 'A three-part product ecosystem combining a student web portal for discovering campus events and clubs, a Tauri/React desktop CRM for student community leaders, and a Gemini AI-powered content studio.',
+    'ch.ctaGallery': 'Screenshots & Demo Videos',
+    'ch.ctaRepos': 'GitHub Repositories (3 Repos)',
+    'ch.spec.roleLabel': 'ROLE & SCOPE',
+    'ch.spec.roleVal': 'Founder, Product Manager & Full-Stack Developer',
+    'ch.spec.archLabel': 'ECOSYSTEM ARCHITECTURE',
+    'ch.spec.archVal': '3 GitHub Repos: Web + CRM + Content Engine',
+    'ch.spec.stackLabel': 'CORE STACK',
+    'ch.spec.outLabel': 'DELIVERABLES',
+    'ch.spec.outVal': '6 Web/AI Screens • 2 Desktop Apps • 2 Promo Videos',
+
+    'ch.arch.title': 'Ecosystem Architecture & Modules',
+    'ch.arch.tag': '3-REPO ARCHITECTURE',
+    'ch.arch.1.code': 'REPO // 01',
+    'ch.arch.1.title': 'CampusHub Web & REST API',
+    'ch.arch.1.descHtml': 'Student-facing web portal combining HTML5, Bootstrap 5, and Vanilla JS with a Node.js/Express API (<code>/api/signup</code>, <code>/api/events</code>, <code>/api/registrations</code>, <code>/api/profile</code>), secured by JWT, bcrypt, and helmet across Explore, Communities, and Personal Hub views.',
+    'ch.arch.2.code': 'REPO // 02',
+    'ch.arch.2.title': 'CampusHub CRM (Tauri Desktop)',
+    'ch.arch.2.desc': 'Desktop management suite built with React 19, TypeScript, Recharts, and Tauri v2 for club presidents and organizers—featuring KPI dashboards, student/club tracking, SQL analytics queries, churn-risk alerts, gamification views, and Gemini AI chat/image tools.',
+    'ch.arch.3.code': 'REPO // 03',
+    'ch.arch.3.title': 'CampusHub Content Engine (HubAI)',
+    'ch.arch.3.desc': 'AI-powered content and visual design studio driven by Google Gemini API. Generates polished multi-channel event copy from a single brief alongside an embedded chat assistant, packaged as a Tauri Windows (.exe) desktop installer.',
+    'ch.arch.4.code': 'ANALYTICS // 04',
+    'ch.arch.4.title': 'Data-Driven Campus Strategy & EDA',
+    'ch.arch.4.descHtml': 'Product strategy grounded in exploratory data analysis (EDA) and student churn modeling on <code>student_engagement.csv</code>, uniting MVP scoping, market research, and engagement optimization.',
+
+    'ch.gal.title': 'Screenshots & Interfaces',
+    'ch.gal.tag': '06 IMAGES • LIVE RENDER',
+    'ch.gal.1.mod': 'CAMPUSHUB WEB • LANDING PAGE',
+    'ch.gal.1.title': 'Digital Heart of Campus — Web Landing Page',
+    'ch.gal.1.desc': 'Main landing interface of the CampusHub web platform providing one-click access to Home, Explore, Communities, My Hub, notifications, and settings while guiding students directly into live campus events.',
+    'ch.gal.1.t2': 'Notification Center',
+    'ch.gal.1.t3': 'Quick Navigation',
+
+    'ch.gal.2.mod': 'CAMPUSHUB WEB • EXPLORE & CALENDAR',
+    'ch.gal.2.title': 'Explore Feed — Interactive Calendar & Community Stream',
+    'ch.gal.2.desc': 'Three-column discovery layout: student profile with follow/points metrics on the left, an interactive monthly event calendar highlighting active dates in the center, and club discovery cards with president details on the right.',
+    'ch.gal.2.t1': 'Interactive Calendar',
+    'ch.gal.2.t2': 'Club Directory',
+    'ch.gal.2.t3': 'Student Points System',
+
+    'ch.gal.3.mod': 'CAMPUSHUB WEB • COMMUNITY MANAGEMENT',
+    'ch.gal.3.title': 'Community Statistics & Event Management',
+    'ch.gal.3.desc': 'Club operations dashboard displaying member count, total events, and upcoming event KPIs alongside All/Upcoming/Past filters, "+ New Event" creation controls, venue details, and item actions.',
+    'ch.gal.3.t1': 'Community KPIs',
+    'ch.gal.3.t2': 'Event CRUD',
+    'ch.gal.3.t3': 'Time Filtering',
+
+    'ch.gal.4.mod': 'CAMPUSHUB WEB • PERSONAL HUB (HUBIM)',
+    'ch.gal.4.title': 'Personal Hub (Hubım) — Attendance, Feedback & Rewards',
+    'ch.gal.4.desc': 'Personal student workspace organizing Attended Events, Feedback, and My Rewards tabs with paid/free filters and direct post-event feedback submission cards.',
+    'ch.gal.4.t1': 'Attendance History',
+    'ch.gal.4.t2': 'Feedback Loop',
+    'ch.gal.4.t3': 'Rewards Tracking',
+
+    'ch.gal.5.mod': 'CAMPUSHUB WEB • AUTHENTICATION',
+    'ch.gal.5.title': 'Split-Screen Sign In & Registration Portal',
+    'ch.gal.5.desc': 'Authentication flow backed by Express API JWT & bcrypt verification—pairing campus-scale value propositions on the left with university email sign-in/sign-up, Remember Me, and Google/Microsoft SSO options on the right.',
+    'ch.gal.5.t2': 'University Email Auth',
+
+    'ch.gal.6.mod': 'CONTENT ENGINE • HUBAI STUDIO',
+    'ch.gal.6.title': 'CampusHub HubAI — AI Content & Visual Engine',
+    'ch.gal.6.desc': 'Desktop/web AI studio built in CampusHub-Content-Engine using Google Gemini API. Organizers fill in event title, audience, date/venue, topic, and special notes to generate tailored announcements and visual assets alongside an integrated AI chat assistant.',
+    'ch.gal.6.t4': 'Visual Design & ChatBot',
+
+    'ch.vid.title': 'Promo & Demo Videos',
+    'ch.vid.tag': '02 VIDEOS • DESKTOP APPS',
+    'ch.vid.1.mod': 'CAMPUSHUB CRM • TAURI DESKTOP APP',
+    'ch.vid.1.title': 'CampusHub CRM — Student, Club & Churn Analytics Demo',
+    'ch.vid.1.desc': 'Live demo video of the Tauri + React 19 desktop CRM from CampusHub-CRM-, showcasing KPI summaries, Recharts analytics, club/student detail views, churn-risk alerts, gamification, reporting, and Gemini AI chat/image assistants.',
+    'ch.vid.2.mod': 'CAMPUSHUB CONTENT ENGINE • HUBAI DEMO',
+    'ch.vid.2.title': 'CampusHub Content Engine — AI Content Generation Demo',
+    'ch.vid.2.desc': 'Walkthrough of the HubAI desktop app from CampusHub-Content-Engine, demonstrating multi-channel announcement generation from a single event brief, visual tools, and the built-in Gemini chat assistant.',
+
+    'ch.tech.title': 'GitHub Repositories & Tech Stack',
+    'ch.tech.tag': 'SOURCE CODE',
+    'ch.repo.1.desc': 'Student web portal, Explore & Hubım interfaces, Express.js REST API, JWT/bcrypt auth, and data analysis.',
+    'ch.repo.2.desc': 'Tauri desktop CRM built with React 19, TypeScript, Recharts, SQL schemas, gamification, and Gemini AI.',
+    'ch.repo.3.desc': 'Gemini AI content engine generating event announcements and visuals, packaged with Tauri v2.',
   };
 
   let currentLang = 'tr';
@@ -308,7 +400,12 @@
 
     const page = document.body.dataset.page || 'home';
     if (currentLang === 'en') {
-      const titleKey = page === 'fatura-bot' ? 'meta.title.faturaBot' : 'meta.title.home';
+      const titleMap = {
+        home: 'meta.title.home',
+        'fatura-bot': 'meta.title.faturaBot',
+        campushub: 'meta.title.campushub',
+      };
+      const titleKey = titleMap[page] || 'meta.title.home';
       if (EN[titleKey]) document.title = EN[titleKey];
     } else if (document.body.dataset.titleTr) {
       document.title = document.body.dataset.titleTr;
