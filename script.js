@@ -420,6 +420,49 @@
   }
 
   /* ------------------------------------------------------------------------
+     10. YouTube Tıkla-Oynat Önizleme (Video Facade)
+     ------------------------------------------------------------------------ */
+  function initYouTubeEmbeds() {
+    document.querySelectorAll('[data-youtube-id]').forEach((container) => {
+      const videoId = container.dataset.youtubeId;
+      if (!videoId) return;
+
+      const thumbImg = container.querySelector('img');
+      if (thumbImg) {
+        thumbImg.addEventListener('error', () => {
+          if (!thumbImg.dataset.fallbackApplied) {
+            thumbImg.dataset.fallbackApplied = '1';
+            thumbImg.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+          }
+        });
+      }
+
+      const trigger = container.querySelector('.video-embed__trigger');
+      if (!trigger) return;
+
+      trigger.addEventListener('click', () => {
+        const start = parseInt(container.dataset.youtubeStart || '0', 10) || 0;
+        const title = container.dataset.youtubeTitle || 'YouTube Video';
+        const params = new URLSearchParams({
+          autoplay: '1',
+          rel: '0',
+        });
+        if (start > 0) params.set('start', String(start));
+
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
+        iframe.title = title;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+
+        container.innerHTML = '';
+        container.appendChild(iframe);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Başlatma
      ------------------------------------------------------------------------ */
   window.addEventListener('DOMContentLoaded', () => {
@@ -428,5 +471,6 @@
     runPreloader();
     updateActiveSectionOnScroll();
     initLightbox();
+    initYouTubeEmbeds();
   });
 })();

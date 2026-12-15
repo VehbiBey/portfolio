@@ -66,9 +66,16 @@
   <header class="header" id="header">
     <div class="container header__inner">
       <a href="#hero" class="brand" aria-label="Mehmet Vehbi Demir Ana Sayfa">
-        <span class="brand__mark">MVD</span>
-        <span class="brand__sep" aria-hidden="true">/</span>
-        <span class="brand__name">Mehmet Vehbi Demir</span>
+        <span class="brand__emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="0" y="0" width="36" height="3" fill="var(--accent)" />
+            <text x="18" y="24" text-anchor="middle" fill="var(--brand-emblem-fg)" font-family="'Space Grotesk', sans-serif" font-size="12.5" font-weight="700" letter-spacing="-0.4">MVD</text>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Mehmet Vehbi Demir</span>
+          <span class="brand__sub">SOFTWARE DEV</span>
+        </span>
       </a>
 
       <nav class="nav" id="desktop-nav" aria-label="Ana Menü">
@@ -91,7 +98,7 @@
             <span data-lang-code="en">EN</span>
           </button>
 
-          <button type="button" class="control-btn control-btn--theme theme-toggle-btn" aria-label="Açık temaya geç" aria-pressed="false">
+          <button type="button" class="control-btn control-btn--icon theme-toggle-btn" aria-label="Açık temaya geç" aria-pressed="false" title="Açık temaya geç">
             <svg class="icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
               <line x1="12" y1="2" x2="12" y2="5"></line>
@@ -106,22 +113,21 @@
             <svg class="icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
-            <span class="control-btn__label">AÇIK</span>
+          </button>
+
+          <button
+            type="button"
+            class="control-btn control-btn--icon copy-email-trigger"
+            data-copy="mehvehdem@gmail.com"
+            aria-label="E-posta adresini kopyala: mehvehdem@gmail.com"
+            title="mehvehdem@gmail.com"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14"></rect>
+              <polyline points="3 7 12 13 21 7"></polyline>
+            </svg>
           </button>
         </div>
-
-        <button
-          type="button"
-          class="btn btn--ghost btn--sm copy-email-trigger"
-          data-copy="mehvehdem@gmail.com"
-          aria-label="E-posta adresini kopyala"
-        >
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14"></rect>
-            <polyline points="3 7 12 13 21 7"></polyline>
-          </svg>
-          <span class="mono">mehvehdem@gmail.com</span>
-        </button>
 
         <button
           type="button"
@@ -207,7 +213,7 @@
           <div class="hero__content">
             <div class="hero__eyebrow reveal">
               <span class="status-square" aria-hidden="true"></span>
-              <span class="mono" data-i18n="hero.location">İSTANBUL, TÜRKİYE</span>
+              <span class="mono" data-i18n="hero.location">BALIKESİR / BANDIRMA</span>
               <span class="hero__divider" aria-hidden="true">//</span>
               <span class="mono" data-i18n="hero.subtitle">BACKEND, MOBİL &amp; OTOMASYON</span>
             </div>
@@ -306,7 +312,7 @@
           <div class="about-meta reveal">
             <div class="meta-row">
               <span class="meta-row__key mono" data-i18n="about.locKey">KONUM</span>
-              <span class="meta-row__val" data-i18n="about.locVal">İstanbul, Türkiye</span>
+              <span class="meta-row__val" data-i18n="about.locVal">Balıkesir / Bandırma</span>
             </div>
             <div class="meta-row">
               <span class="meta-row__key mono" data-i18n="about.langKey">DİLLER</span>
@@ -520,7 +526,7 @@
                 </div>
                 <h4 class="timeline__role" data-i18n="edu.1.role">Ömer Seyfettin UBF – Yönetim Bilişim Sistemleri</h4>
                 <p class="timeline__org" data-i18n="edu.1.org">Bandırma Onyedi Eylül Üniversitesi</p>
-                <p class="timeline__loc mono" data-i18n="edu.1.loc">Bandırma, Türkiye</p>
+                <p class="timeline__loc mono" data-i18n="edu.1.loc">Balıkesir / Bandırma</p>
               </li>
 
               <li class="timeline__item reveal">
@@ -712,11 +718,48 @@
                 <span class="mono project-card__date" data-i18n="proj.4.date">30/04/2025</span>
                 <span class="mono project-card__type" data-i18n="proj.4.type">ÜNİDES 2. Dönem Projesi</span>
               </div>
-              <span class="project-card__icon-static" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
-                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              <a
+                href="https://www.youtube.com/watch?v=0yWH_kYe4tQ&t=4s"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-card__icon-link"
+                aria-label="YouTube'da Geçmişten Sahnelenen Miras videosunu izle"
+                title="YouTube'da İzle"
+              >
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
                 </svg>
-              </span>
+              </a>
+            </div>
+
+            <div
+              class="video-embed"
+              data-youtube-id="0yWH_kYe4tQ"
+              data-youtube-start="4"
+              data-youtube-title="Geçmişten Sahnelenen Miras — 4K Full Kayıt"
+            >
+              <button
+                type="button"
+                class="video-embed__trigger"
+                aria-label="Geçmişten Sahnelenen Miras YouTube kaydını oynat"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/0yWH_kYe4tQ/maxresdefault.jpg"
+                  alt="Geçmişten Sahnelenen Miras Tiyatro Gösterisi — Canlı Müzik ve Kafkas Halk Dansları 4K Kayıt"
+                  loading="lazy"
+                />
+                <span class="video-embed__scrim" aria-hidden="true"></span>
+                <span class="video-embed__play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  </svg>
+                </span>
+                <div class="video-embed__meta mono">
+                  <span class="video-embed__badge" data-i18n="proj.4.videoBadge">YOUTUBE • 4K FULL KAYIT</span>
+                  <span class="video-embed__hint" data-i18n="proj.4.videoHint">OYNATMAK İÇİN TIKLA ▶</span>
+                </div>
+              </button>
             </div>
 
             <h3 class="project-card__title" data-i18n="proj.4.title">&ldquo;Geçmişten Sahnelenen Miras&rdquo; Tiyatro Gösterisi</h3>
@@ -735,6 +778,19 @@
               <li class="tag" data-i18n="proj.4.tag3">Bütçe Planlama</li>
               <li class="tag" data-i18n="proj.4.tag4">Kriz Yönetimi</li>
             </ul>
+
+            <a
+              href="https://www.youtube.com/watch?v=0yWH_kYe4tQ&t=4s"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-card__cta project-card__cta--link mono"
+            >
+              <span data-i18n="proj.4.cta">YouTube&rsquo;da 4K Tam Kaydı İzle</span>
+              <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
           </article>
         </div>
       </div>
@@ -882,7 +938,7 @@
                 </svg>
               </div>
               <span class="social-card__name" data-i18n="contact.locName">Konum</span>
-              <span class="social-card__handle mono" data-i18n="contact.locHandle">İstanbul, Türkiye</span>
+              <span class="social-card__handle mono" data-i18n="contact.locHandle">Balıkesir / Bandırma</span>
             </div>
           </div>
         </div>
@@ -896,7 +952,7 @@
       <div class="footer__left">
         <span class="mono">&copy; 2026 Mehmet Vehbi Demir</span>
         <span class="footer__sep" aria-hidden="true">/</span>
-        <span class="mono" data-i18n="footer.location">İstanbul, Türkiye</span>
+        <span class="mono" data-i18n="footer.location">Balıkesir / Bandırma</span>
       </div>
       <a href="#hero" class="footer__top mono">
         <span data-i18n="footer.top">YUKARI ÇIK</span>

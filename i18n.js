@@ -26,13 +26,13 @@
     'mobile.certs': '<span class="mono">05</span>Certificates',
     'mobile.contact': '<span class="mono">06</span>Contact',
 
-    'footer.location': 'Istanbul, Turkey',
+    'footer.location': 'Bandırma, Balıkesir',
     'footer.top': 'BACK TO TOP',
 
     'preloader.meta': 'MVD // PORTFOLIO',
     'preloader.subtitle': 'SOFTWARE DEVELOPMENT / BACKEND, MOBILE & AUTOMATION',
 
-    'hero.location': 'ISTANBUL, TURKEY',
+    'hero.location': 'BANDIRMA, BALIKESİR',
     'hero.subtitle': 'BACKEND, MOBILE & AUTOMATION',
     'hero.lead': 'I am a senior Management Information Systems student focused on backend systems, mobile app development, and business process automation using Python, FastAPI, Flutter, and SQL. Through projects like ‘Fatura Noktası’, ‘İyi Ki’, and ‘CampusHub’, I turn ideas into production-ready software while leading university technology communities.',
     'hero.ctaProjects': 'Explore Projects',
@@ -50,7 +50,7 @@
     'about.p1': 'I am a senior Management Information Systems (MIS) student specializing in software development—particularly backend architectures, process automation bots, and cross-platform mobile applications (Python, FastAPI, Playwright, Flutter, SQL). I combine strong technical execution with team coordination and organizational leadership gained as Vice President and President across university communities.',
     'about.p2': 'By taking active engineering and product roles in projects like ‘Fatura Noktası’, ‘İyi Ki’, and ‘CampusHub’, I translate theoretical knowledge into concrete software products while continuously learning and shipping within the GitHub ecosystem.',
     'about.locKey': 'LOCATION',
-    'about.locVal': 'Istanbul, Turkey',
+    'about.locVal': 'Bandırma, Balıkesir',
     'about.langKey': 'LANGUAGES',
     'about.langVal': 'Turkish, English (B2)',
     'about.emailKey': 'EMAIL',
@@ -106,7 +106,7 @@
     'edu.1.date': '09/2023 – Present',
     'edu.1.role': 'Ömer Seyfettin Faculty of Applied Sciences – Management Information Systems',
     'edu.1.org': 'Bandırma Onyedi Eylül University',
-    'edu.1.loc': 'Bandırma, Turkey',
+    'edu.1.loc': 'Bandırma, Balıkesir',
     'edu.2.date': '09/2019 – 06/2023',
     'edu.2.role': 'Anatolian Imam Hatip High School',
     'edu.2.org': 'Simav Anadolu İmam Hatip Lisesi — Valedictorian (1st Place)',
@@ -155,6 +155,8 @@
 
     'proj.4.date': '30/04/2025',
     'proj.4.type': 'ÜNİDES 2nd Term Project',
+    'proj.4.videoBadge': 'YOUTUBE • 4K FULL RECORDING',
+    'proj.4.videoHint': 'CLICK TO PLAY ▶',
     'proj.4.title': '“Geçmişten Sahnelenen Miras” Theater Production',
     'proj.4.role': 'Project Coordinator',
     'proj.4.li1': 'Authored the concept, grant proposal, and budget/resource plan from scratch under the ÜNİDES 2nd Term support program, successfully securing project approval.',
@@ -165,6 +167,7 @@
     'proj.4.tag2': 'Operational Coordination',
     'proj.4.tag3': 'Budget Planning',
     'proj.4.tag4': 'Crisis Management',
+    'proj.4.cta': 'Watch 4K Full Recording on YouTube',
 
     'certs.title': 'Seminars & Certificates',
     'certs.tag': '8 RECORDS',
@@ -184,7 +187,7 @@
     'contact.copyBtn': 'COPY',
     'contact.phoneName': 'Phone',
     'contact.locName': 'Location',
-    'contact.locHandle': 'Istanbul, Turkey',
+    'contact.locHandle': 'Bandırma, Balıkesir',
 
     /* Fatura Bot Detay Sayfası */
     'fb.back': 'BACK TO PROJECTS',
