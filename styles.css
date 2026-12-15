@@ -55,8 +55,13 @@
 }
 
 [data-theme="light"] .project-card__media,
-[data-theme="light"] .showcase-item__media {
+[data-theme="light"] .showcase-item__media,
+[data-theme="light"] .showcase-item__media--mobile {
   background: #E9ECEF;
+}
+
+[data-theme="light"] .project-card__media--mobile {
+  background: #EEF1F4;
 }
 
 [data-theme="light"] .project-card__media-badge {
@@ -1327,6 +1332,29 @@ p {
   transform: scale(1.02);
 }
 
+/* Mobil Dikey Ekran Görüntüsü Ön İzleme Şeridi (3 Ekran Yan Yana) */
+.project-card__media--mobile {
+  aspect-ratio: auto;
+  max-height: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.8vw, 24px);
+  align-items: center;
+  justify-items: center;
+  padding: clamp(18px, 2.6vw, 30px);
+  background: #0B0D10;
+}
+
+.project-card__media--mobile img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
 .project-card__media-badge {
   position: absolute;
   right: 10px;
@@ -1756,6 +1784,65 @@ p {
   color: var(--text-secondary);
 }
 
+/* Mobil Dikey Ekranlar İçin 2 Sütunlu Vitrin Izgarası */
+.showcase-grid--mobile {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.showcase-item--mobile {
+  display: flex;
+  flex-direction: column;
+}
+
+.showcase-item__media--mobile {
+  padding: 28px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #07080a;
+}
+
+.showcase-item__media--mobile img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 540px;
+  object-fit: contain;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+}
+
+.showcase-item--mobile .showcase-item__caption {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.showcase-item--mobile .showcase-item__points {
+  margin-top: auto;
+}
+
+.showcase-item--mobile-wide {
+  grid-column: 1 / -1;
+}
+
+.showcase-item__split {
+  display: grid;
+  grid-template-columns: minmax(260px, 380px) 1fr;
+  align-items: stretch;
+}
+
+.showcase-item__split .showcase-item__media--mobile {
+  border-bottom: none;
+  border-right: 1px solid var(--border);
+}
+
+.showcase-item__split .showcase-item__caption {
+  justify-content: center;
+}
+
 .project-footer-nav {
   margin-top: 40px;
   padding-top: 32px;
@@ -2167,6 +2254,18 @@ p {
   }
 }
 
+@media (max-width: 860px) {
+  .showcase-grid--mobile,
+  .showcase-item__split {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase-item__split .showcase-item__media--mobile {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
 @media (max-width: 720px) {
   .brand__sub {
     display: none;
@@ -2219,6 +2318,15 @@ p {
 
   .showcase-item__caption {
     padding: 18px 20px;
+  }
+
+  .project-card__media--mobile {
+    padding: 14px;
+    gap: 8px;
+  }
+
+  .project-card__media--mobile img {
+    max-height: 210px;
   }
 
   .project-footer-nav {

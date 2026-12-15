@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="180x180" href="../favicon.png" />
+  <link rel="apple-touch-icon" href="../favicon.png" />
+  <title>İyi Ki — Modern Doğum Günü Takip Uygulaması | Mehmet Vehbi Demir</title>
+  <meta name="description" content="İyi Ki — Sevdiklerinizin özel günlerini zahmetsizce takip etmeniz, zamanında hatırlamanız ve kişisel dokunuşlarla kutlamanız için Flutter ile geliştirilmiş minimalist, hızlı ve çevrimdışı öncelikli mobil uygulama." />
+  <link rel="canonical" href="https://mehmetvehbidemir.com.tr/projeler/iyi-ki.html" />
+
+  <!-- Open Graph / LinkedIn Önizleme Etiketleri -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://mehmetvehbidemir.com.tr/projeler/iyi-ki.html" />
+  <meta property="og:title" content="İyi Ki — Modern Doğum Günü Takip Uygulaması | Mehmet Vehbi Demir" />
+  <meta property="og:description" content="Minimalist takvim, akıllı bildirimler, hediye ve bütçe takibi, hazır WhatsApp kutlama şablonları ve Hive çevrimdışı veritabanıyla Flutter mobil uygulaması." />
+  <meta property="og:image" content="https://mehmetvehbidemir.com.tr/assets/projects/iyi-ki/1_takvim_koyu.png" />
+
+  <!-- X (Twitter) Kart Önizlemesi -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="İyi Ki — Modern Doğum Günü Takip Uygulaması" />
+  <meta name="twitter:description" content="Flutter, Dart, Provider, Hive (Offline-First), Local Notifications ve Firebase ile geliştirilen mobil uygulama." />
+  <meta name="twitter:image" content="https://mehmetvehbidemir.com.tr/assets/projects/iyi-ki/1_takvim_koyu.png" />
+
+  <!-- Tipografi: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('mvd-theme') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body data-page="iyi-ki">
+  <!-- Sabit Navigasyon Çubuğu -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="../index.html" class="brand" aria-label="Mehmet Vehbi Demir Ana Sayfa">
+        <span class="brand__emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="0" y="0" width="36" height="3" fill="var(--accent)" />
+            <text x="18" y="24" text-anchor="middle" fill="var(--brand-emblem-fg)" font-family="'Space Grotesk', sans-serif" font-size="12.5" font-weight="700" letter-spacing="-0.4">MVD</text>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Mehmet Vehbi Demir</span>
+          <span class="brand__sub">SOFTWARE DEV</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="desktop-nav" aria-label="Ana Menü">
+        <ul class="nav__list">
+          <li><a href="../index.html#hakkimda" class="nav__link" data-section="hakkimda" data-i18n="nav.about">Hakkımda</a></li>
+          <li><a href="../index.html#yetkinlikler" class="nav__link" data-section="yetkinlikler" data-i18n="nav.skills">Yetkinlikler</a></li>
+          <li><a href="../index.html#deneyim" class="nav__link" data-section="deneyim" data-i18n="nav.experience">Deneyim &amp; Eğitim</a></li>
+          <li><a href="../index.html#projeler" class="nav__link is-active" data-section="projeler" data-i18n="nav.projects">Projeler</a></li>
+          <li><a href="../index.html#sertifikalar" class="nav__link" data-section="sertifikalar" data-i18n="nav.certs">Sertifikalar</a></li>
+          <li><a href="../index.html#iletisim" class="nav__link" data-section="iletisim" data-i18n="nav.contact">İletişim</a></li>
+        </ul>
+        <span class="nav__underline" id="nav-underline" aria-hidden="true"></span>
+      </nav>
+
+      <div class="header__actions">
+        <div class="control-group">
+          <button type="button" class="control-btn control-btn--lang lang-toggle-btn" aria-label="Switch language to English">
+            <span data-lang-code="tr" class="lang-active">TR</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span data-lang-code="en">EN</span>
+          </button>
+
+          <button type="button" class="control-btn control-btn--icon theme-toggle-btn" aria-label="Açık temaya geç" aria-pressed="false" title="Açık temaya geç">
+            <svg class="icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <line x1="12" y1="2" x2="12" y2="5"></line>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+              <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+              <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+              <line x1="2" y1="12" x2="5" y2="12"></line>
+              <line x1="19" y1="12" x2="22" y2="12"></line>
+              <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+              <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+            </svg>
+            <svg class="icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="control-btn control-btn--icon copy-email-trigger"
+            data-copy="mehvehdem@gmail.com"
+            aria-label="E-posta adresini kopyala: mehvehdem@gmail.com"
+            title="mehvehdem@gmail.com"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14"></rect>
+              <polyline points="3 7 12 13 21 7"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Menüyü aç"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobil Çekmece Menü -->
+  <div class="mobile-backdrop" id="mobile-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobil Menü" aria-hidden="true">
+    <div class="mobile-drawer__header">
+      <span class="mono" data-i18n="mobile.navTitle">NAVİGASYON</span>
+      <button type="button" class="mobile-drawer__close" id="mobile-close" aria-label="Menüyü kapat">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-drawer__nav">
+      <a href="../index.html#hakkimda" class="mobile-drawer__link" data-i18n-html="mobile.about"><span class="mono">01</span>Hakkımda</a>
+      <a href="../index.html#yetkinlikler" class="mobile-drawer__link" data-i18n-html="mobile.skills"><span class="mono">02</span>Yetkinlikler</a>
+      <a href="../index.html#deneyim" class="mobile-drawer__link" data-i18n-html="mobile.experience"><span class="mono">03</span>Deneyim &amp; Eğitim</a>
+      <a href="../index.html#projeler" class="mobile-drawer__link" data-i18n-html="mobile.projects"><span class="mono">04</span>Projeler</a>
+      <a href="../index.html#sertifikalar" class="mobile-drawer__link" data-i18n-html="mobile.certs"><span class="mono">05</span>Sertifikalar</a>
+      <a href="../index.html#iletisim" class="mobile-drawer__link" data-i18n-html="mobile.contact"><span class="mono">06</span>İletişim</a>
+    </nav>
+    <div class="mobile-drawer__footer">
+      <div class="mobile-drawer__controls">
+        <button type="button" class="control-btn control-btn--lang lang-toggle-btn" aria-label="Switch language to English">
+          <span data-lang-code="tr" class="lang-active">TR</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span data-lang-code="en">EN</span>
+        </button>
+
+        <button type="button" class="control-btn control-btn--theme theme-toggle-btn" aria-label="Açık temaya geç" aria-pressed="false">
+          <svg class="icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+            <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+            <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+          </svg>
+          <svg class="icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="control-btn__label">AÇIK</span>
+        </button>
+      </div>
+
+      <button type="button" class="btn btn--outline btn--full copy-email-trigger" data-copy="mehvehdem@gmail.com">
+        <span class="mono">mehvehdem@gmail.com</span>
+        <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13"></rect>
+          <path d="M5 15H4V4h11v1"></path>
+        </svg>
+      </button>
+      <div class="mobile-drawer__socials">
+        <a href="https://github.com/VehbiBey" target="_blank" rel="noopener noreferrer" class="mono">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/mehmetvehbidemir/" target="_blank" rel="noopener noreferrer" class="mono">LinkedIn ↗</a>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- PROJE HERO ALANI -->
+    <section class="hero project-hero" id="proje-ust">
+      <div class="container">
+        <a href="../index.html#projeler" class="breadcrumb">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span data-i18n="ik.back">PROJELERE DÖN</span>
+        </a>
+
+        <div class="hero__grid">
+          <div class="hero__content">
+            <div class="hero__eyebrow reveal">
+              <span class="status-square" aria-hidden="true"></span>
+              <span class="mono" data-i18n="ik.eyebrow1">PROJE // 02</span>
+              <span class="hero__divider" aria-hidden="true">//</span>
+              <span class="mono" data-i18n="ik.eyebrow2">01/2026 – DEVAM EDİYOR</span>
+              <span class="hero__divider" aria-hidden="true">//</span>
+              <span class="mono" data-i18n="ik.eyebrow3">FLUTTER MOBİL UYGULAMA</span>
+            </div>
+
+            <h1 class="hero__title reveal" data-i18n-html="ik.titleHtml">
+              İyi Ki — Modern Doğum Günü<br />
+              <span class="hero__title-accent">Takip Uygulaması</span>
+            </h1>
+
+            <p class="hero__lead reveal" data-i18n="ik.lead">
+              Sevdiklerinizin özel günlerini zahmetsizce takip etmeniz, zamanında hatırlamanız ve kişisel dokunuşlarla kutlamanız için Flutter ile geliştirilmiş minimalist, hızlı ve çevrimdışı öncelikli mobil uygulama.
+            </p>
+
+            <div class="hero__actions reveal">
+              <a href="#galeri" class="btn btn--primary">
+                <span data-i18n="ik.ctaGallery">Ekran Görüntülerini İncele</span>
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+              </a>
+              <a href="https://github.com/VehbiBey/iyiki-releases" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+                <span data-i18n="ik.ctaRepo">GitHub Releases</span>
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero__panel reveal" aria-label="İyi Ki Teknik Özeti">
+            <div class="spec-cell">
+              <span class="spec-cell__label mono" data-i18n="ik.spec.roleLabel">ROL &amp; KAPSAM</span>
+              <span class="spec-cell__value" data-i18n="ik.spec.roleVal">Uçtan Uca Mobil Uygulama Geliştirme &amp; UI/UX</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell__label mono" data-i18n="ik.spec.archLabel">MİMARİ</span>
+              <span class="spec-cell__value" data-i18n="ik.spec.archVal">Offline-First (Hive) • Provider • Bulut Yedekleme</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell__label mono" data-i18n="ik.spec.stackLabel">ÇEKİRDEK YIĞIN</span>
+              <span class="spec-cell__value">Flutter, Dart, Hive, Firebase, Google Play Games</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell__label mono" data-i18n="ik.spec.uiLabel">ARAYÜZ &amp; DİL</span>
+              <span class="spec-cell__value" data-i18n="ik.spec.uiVal">7 Mobil Ekran • Koyu &amp; Açık Tema • TR / EN</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. ÖNE ÇIKAN ÖZELLİKLER -->
+    <section class="section" id="ozellikler">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">01</span>
+          <h2 class="section-title" data-i18n="ik.feat.title">Öne Çıkan Özellikler</h2>
+          <span class="section-tag mono" data-i18n="ik.feat.tag">6 TEMEL YETENEK</span>
+        </div>
+
+        <div class="project-highlights">
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono skill-card__code" data-i18n="ik.feat.1.code">ÖZELLİK // 01</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="9" y1="21" x2="9" y2="9"></line>
+              </svg>
+            </div>
+            <h3 class="skill-card__title" data-i18n="ik.feat.1.title">Minimalist &amp; Çerçevesiz Tasarım</h3>
+            <p class="project-card__desc skill-card__desc" data-i18n="ik.feat.1.desc">
+              Koyu (antrasit) ve açık (kırık beyaz) tema desteğiyle göz yormayan, keskin hatlı modern arayüz.
+            </p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono skill-card__code" data-i18n="ik.feat.2.code">ÖZELLİK // 02</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </div>
+            <h3 class="skill-card__title" data-i18n="ik.feat.2.title">Akıllı Bildirim Sistemi</h3>
+            <p class="project-card__desc skill-card__desc" data-i18n="ik.feat.2.desc">
+              Özelleştirilebilir bildirim saati, gün bazlı hatırlatma zamanı ve dahili/özel bildirim sesleri.
+            </p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono skill-card__code" data-i18n="ik.feat.3.code">ÖZELLİK // 03</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <h3 class="skill-card__title" data-i18n="ik.feat.3.title">Kişiselleştirilebilir Deneyim</h3>
+            <p class="project-card__desc skill-card__desc" data-i18n="ik.feat.3.desc">
+              Kişiye özel renk kodları, kategoriler, favoriler, burç/yaş hesaplama ve &ldquo;İyi Ki&rdquo; notları.
+            </p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono skill-card__code" data-i18n="ik.feat.4.code">ÖZELLİK // 04</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <polyline points="9 11 12 14 22 4"></polyline>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </div>
+            <h3 class="skill-card__title" data-i18n="ik.feat.4.title">Hediye &amp; Bütçe Planlama</h3>
+            <p class="project-card__desc skill-card__desc" data-i18n="ik.feat.4.desc">
+              Hediye fikirleri için alındı/alınmadı kontrol listesi ve toplam/kalan bütçe takibi.
+            </p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono skill-card__code" data-i18n="ik.feat.5.code">ÖZELLİK // 05</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h3 class="skill-card__title" data-i18n="ik.feat.5.title">Tek Tıkla Kutlama</h3>
+            <p class="project-card__desc skill-card__desc" data-i18n="ik.feat.5.desc">
+              Kategoriye göre otomatik hazırlanan düzenlenebilir WhatsApp mesaj şablonları.
+            </p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono skill-card__code" data-i18n="ik.feat.6.code">ÖZELLİK // 06</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <path d="M12 2L4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3z"></path>
+              </svg>
+            </div>
+            <h3 class="skill-card__title" data-i18n="ik.feat.6.title">Güvenli Yedekleme</h3>
+            <p class="project-card__desc skill-card__desc" data-i18n="ik.feat.6.desc">
+              Çevrimdışı Hive veritabanı, tek tıkla JSON dışa/içe aktarma ve bulut yedekleme desteği.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. EKRAN GÖRÜNTÜLERİ -->
+    <section class="section" id="galeri">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">02</span>
+          <h2 class="section-title" data-i18n="ik.gal.title">Ekran Görüntüleri</h2>
+          <span class="section-tag mono" data-i18n="ik.gal.tag">07 MOBİL EKRAN • KOYU &amp; AÇIK TEMA</span>
+        </div>
+
+        <div class="showcase-grid--mobile">
+          <!-- Ekran 01 -->
+          <figure class="showcase-item showcase-item--mobile reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">01 / 07</span>
+                <span class="showcase-item__module" data-i18n="ik.gal.1.mod">TAKVİM &amp; ÖZET • KOYU TEMA</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/iyi-ki/1_takvim_koyu.png"
+                data-lightbox-title="01 / 07 — Akıllı Takvim &amp; Günlük Özet"
+                data-lightbox-caption="Aylık takvim üzerinde doğum günlerini kişiye özel renklerle anında görün. Üstteki özet şeridi ile bu ayki toplam doğum günü sayısını ve en yakın kutlamayı tek bakışta takip edin."
+                data-lightbox-title-en="01 / 07 — Smart Calendar &amp; Daily Summary"
+                data-lightbox-caption-en="View birthdays on the monthly calendar with per-person color markers, and track this month's total birthdays and closest upcoming celebration from the top summary bar."
+              >
+                <span data-i18n="fb.gal.zoom">TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="showcase-item__media showcase-item__media--mobile"
+              data-lightbox-src="../assets/projects/iyi-ki/1_takvim_koyu.png"
+              data-lightbox-title="01 / 07 — Akıllı Takvim &amp; Günlük Özet"
+              data-lightbox-caption="Aylık takvim üzerinde doğum günlerini kişiye özel renklerle anında görün. Üstteki özet şeridi ile bu ayki toplam doğum günü sayısını ve en yakın kutlamayı tek bakışta takip edin."
+              data-lightbox-title-en="01 / 07 — Smart Calendar &amp; Daily Summary"
+              data-lightbox-caption-en="View birthdays on the monthly calendar with per-person color markers, and track this month's total birthdays and closest upcoming celebration from the top summary bar."
+              aria-label="1_takvim_koyu.png görselini tam ekran incele"
+            >
+              <img
+                src="../assets/projects/iyi-ki/1_takvim_koyu.png"
+                alt="İyi Ki uygulaması koyu tema akıllı takvim ve günlük özet ekranı"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title" data-i18n="ik.gal.1.title">Akıllı Takvim &amp; Günlük Özet</h3>
+              <p class="showcase-item__desc" data-i18n="ik.gal.1.desc">
+                Aylık takvim üzerinde doğum günlerini kişiye özel renklerle anında görün. Üstteki özet şeridi ile bu ayki toplam doğum günü sayısını ve en yakın kutlamayı tek bakışta takip edin.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag" data-i18n="ik.gal.1.t1">Renk Kodlu Takvim</li>
+                <li class="tag" data-i18n="ik.gal.1.t2">Aylık Özet Şeridi</li>
+                <li class="tag" data-i18n="ik.gal.1.t3">Kalan Gün Rozeti</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <!-- Ekran 02 -->
+          <figure class="showcase-item showcase-item--mobile reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">02 / 07</span>
+                <span class="showcase-item__module" data-i18n="ik.gal.2.mod">LİSTE &amp; FİLTRELEME</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/iyi-ki/2_liste_koyu.png"
+                data-lightbox-title="02 / 07 — Hızlı Arama &amp; Kategori Filtreleri"
+                data-lightbox-caption="Aile, Arkadaş, İş ve Favoriler filtreleriyle aradığınız kişiye saniyeler içinde ulaşın; kalan gün sayaçlarıyla yaklaşan doğum günlerini sırayla görüntüleyin."
+                data-lightbox-title-en="02 / 07 — Fast Search &amp; Category Filters"
+                data-lightbox-caption-en="Find anyone in seconds with Family, Friends, Work, and Favorites filters while viewing upcoming birthdays ordered by remaining days."
+              >
+                <span data-i18n="fb.gal.zoom">TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="showcase-item__media showcase-item__media--mobile"
+              data-lightbox-src="../assets/projects/iyi-ki/2_liste_koyu.png"
+              data-lightbox-title="02 / 07 — Hızlı Arama &amp; Kategori Filtreleri"
+              data-lightbox-caption="Aile, Arkadaş, İş ve Favoriler filtreleriyle aradığınız kişiye saniyeler içinde ulaşın; kalan gün sayaçlarıyla yaklaşan doğum günlerini sırayla görüntüleyin."
+              data-lightbox-title-en="02 / 07 — Fast Search &amp; Category Filters"
+              data-lightbox-caption-en="Find anyone in seconds with Family, Friends, Work, and Favorites filters while viewing upcoming birthdays ordered by remaining days."
+              aria-label="2_liste_koyu.png görselini tam ekran incele"
+            >
+              <img
+                src="../assets/projects/iyi-ki/2_liste_koyu.png"
+                alt="İyi Ki hızlı arama çubuğu, kategori filtreleri ve doğum günleri listesi"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title" data-i18n="ik.gal.2.title">Hızlı Arama &amp; Kategori Filtreleri</h3>
+              <p class="showcase-item__desc" data-i18n="ik.gal.2.desc">
+                Aile, Arkadaş, İş ve Favoriler filtreleriyle aradığınız kişiye saniyeler içinde ulaşın; kalan gün sayaçlarıyla yaklaşan doğum günlerini sırayla görüntüleyin.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag" data-i18n="ik.gal.2.t1">Anlık Arama</li>
+                <li class="tag" data-i18n="ik.gal.2.t2">Kategori Sekmeleri</li>
+                <li class="tag" data-i18n="ik.gal.2.t3">Favori Yıldızlama</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <!-- Ekran 03 -->
+          <figure class="showcase-item showcase-item--mobile reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">03 / 07</span>
+                <span class="showcase-item__module" data-i18n="ik.gal.3.mod">HEDİYE &amp; BÜTÇE PLANLAMA</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/iyi-ki/3_detay_hediye.png"
+                data-lightbox-title="03 / 07 — Hediye Kontrol Listesi &amp; Bütçe Takibi"
+                data-lightbox-caption="Her kişi için hediye fikirlerinizi bütçesiyle birlikte kaydedin, aldıklarınızı tek dokunuşla işaretleyin ve özel 'İyi Ki' notlarınızı saklayın."
+                data-lightbox-title-en="03 / 07 — Gift Checklist &amp; Budget Tracking"
+                data-lightbox-caption-en="Save gift ideas with budgets for each person, mark purchased items in one tap, and store personal 'İyi Ki' appreciation notes."
+              >
+                <span data-i18n="fb.gal.zoom">TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="showcase-item__media showcase-item__media--mobile"
+              data-lightbox-src="../assets/projects/iyi-ki/3_detay_hediye.png"
+              data-lightbox-title="03 / 07 — Hediye Kontrol Listesi &amp; Bütçe Takibi"
+              data-lightbox-caption="Her kişi için hediye fikirlerinizi bütçesiyle birlikte kaydedin, aldıklarınızı tek dokunuşla işaretleyin ve özel 'İyi Ki' notlarınızı saklayın."
+              data-lightbox-title-en="03 / 07 — Gift Checklist &amp; Budget Tracking"
+              data-lightbox-caption-en="Save gift ideas with budgets for each person, mark purchased items in one tap, and store personal 'İyi Ki' appreciation notes."
+              aria-label="3_detay_hediye.png görselini tam ekran incele"
+            >
+              <img
+                src="../assets/projects/iyi-ki/3_detay_hediye.png"
+                alt="İyi Ki kişi detay çekmecesi: hediye kontrol listesi, bütçe takibi ve özel İyi Ki notları"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title" data-i18n="ik.gal.3.title">Hediye Kontrol Listesi &amp; Bütçe Takibi</h3>
+              <p class="showcase-item__desc" data-i18n="ik.gal.3.desc">
+                Her kişi için hediye fikirlerinizi bütçesiyle birlikte kaydedin, aldıklarınızı tek dokunuşla işaretleyin ve özel &ldquo;İyi Ki&rdquo; notlarınızı saklayın.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag" data-i18n="ik.gal.3.t1">Bütçe Sayacı</li>
+                <li class="tag" data-i18n="ik.gal.3.t2">Hediye Checklist</li>
+                <li class="tag" data-i18n="ik.gal.3.t3">Özel İyi Ki Kartı</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <!-- Ekran 04 -->
+          <figure class="showcase-item showcase-item--mobile reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">04 / 07</span>
+                <span class="showcase-item__module" data-i18n="ik.gal.4.mod">TEK TIKLA KUTLAMA • WHATSAPP</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/iyi-ki/4_mesaj_sablonlari.png"
+                data-lightbox-title="04 / 07 — Hazır Kutlama Mesajı Şablonları"
+                data-lightbox-caption="Ne yazacağınızı düşünmeyin: kişinin kategorisine göre isim ve yaş bilgisiyle otomatik hazırlanan şablonlardan birini seçin, dilediğiniz gibi düzenleyip tek tıkla WhatsApp'tan gönderin."
+                data-lightbox-title-en="04 / 07 — Ready-Made Celebration Templates"
+                data-lightbox-caption-en="Choose from templates auto-filled with name and age based on the contact's category, customize if desired, and send via WhatsApp in one tap."
+              >
+                <span data-i18n="fb.gal.zoom">TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="showcase-item__media showcase-item__media--mobile"
+              data-lightbox-src="../assets/projects/iyi-ki/4_mesaj_sablonlari.png"
+              data-lightbox-title="04 / 07 — Hazır Kutlama Mesajı Şablonları"
+              data-lightbox-caption="Ne yazacağınızı düşünmeyin: kişinin kategorisine göre isim ve yaş bilgisiyle otomatik hazırlanan şablonlardan birini seçin, dilediğiniz gibi düzenleyip tek tıkla WhatsApp'tan gönderin."
+              data-lightbox-title-en="04 / 07 — Ready-Made Celebration Templates"
+              data-lightbox-caption-en="Choose from templates auto-filled with name and age based on the contact's category, customize if desired, and send via WhatsApp in one tap."
+              aria-label="4_mesaj_sablonlari.png görselini tam ekran incele"
+            >
+              <img
+                src="../assets/projects/iyi-ki/4_mesaj_sablonlari.png"
+                alt="İyi Ki kişi ve yaşa göre otomatik hazırlanan WhatsApp ve SMS kutlama mesaj şablonları"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title" data-i18n="ik.gal.4.title">Hazır Kutlama Mesajı Şablonları</h3>
+              <p class="showcase-item__desc" data-i18n="ik.gal.4.desc">
+                Ne yazacağınızı düşünmeyin: kişinin kategorisine göre isim ve yaş bilgisiyle otomatik hazırlanan şablonlardan birini seçin, dilediğiniz gibi düzenleyip tek tıkla WhatsApp&rsquo;tan gönderin.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag" data-i18n="ik.gal.4.t1">Otomatik İsim &amp; Yaş</li>
+                <li class="tag" data-i18n="ik.gal.4.t2">WhatsApp &amp; SMS</li>
+                <li class="tag" data-i18n="ik.gal.4.t3">Düzenlenebilir Şablon</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <!-- Ekran 05 -->
+          <figure class="showcase-item showcase-item--mobile reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">05 / 07</span>
+                <span class="showcase-item__module" data-i18n="ik.gal.5.mod">KİŞİ EKLEME &amp; BURÇ/YAŞ</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/iyi-ki/5_ekle_ekrani.png"
+                data-lightbox-title="05 / 07 — Sade &amp; Hızlı Kayıt Deneyimi"
+                data-lightbox-caption="Otomatik yaş ve burç hesaplayan tarih seçici, kişi rengi, fotoğraf, bütçeli hediye fikirleri ve özel hatırlatıcılarla saniyeler içinde yeni doğum günü ekleyin."
+                data-lightbox-title-en="05 / 07 — Simple &amp; Fast Entry Experience"
+                data-lightbox-caption-en="Add a new birthday in seconds with an auto-calculating age and zodiac date picker, person color theme, photo, budgeted gift ideas, and custom reminders."
+              >
+                <span data-i18n="fb.gal.zoom">TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="showcase-item__media showcase-item__media--mobile"
+              data-lightbox-src="../assets/projects/iyi-ki/5_ekle_ekrani.png"
+              data-lightbox-title="05 / 07 — Sade &amp; Hızlı Kayıt Deneyimi"
+              data-lightbox-caption="Otomatik yaş ve burç hesaplayan tarih seçici, kişi rengi, fotoğraf, bütçeli hediye fikirleri ve özel hatırlatıcılarla saniyeler içinde yeni doğum günü ekleyin."
+              data-lightbox-title-en="05 / 07 — Simple &amp; Fast Entry Experience"
+              data-lightbox-caption-en="Add a new birthday in seconds with an auto-calculating age and zodiac date picker, person color theme, photo, budgeted gift ideas, and custom reminders."
+              aria-label="5_ekle_ekrani.png görselini tam ekran incele"
+            >
+              <img
+                src="../assets/projects/iyi-ki/5_ekle_ekrani.png"
+                alt="İyi Ki otomatik yaş ve burç hesaplayan yeni doğum günü ekleme ekranı"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title" data-i18n="ik.gal.5.title">Sade &amp; Hızlı Kayıt Deneyimi</h3>
+              <p class="showcase-item__desc" data-i18n="ik.gal.5.desc">
+                Otomatik yaş ve burç hesaplayan tarih seçici, kişi rengi, fotoğraf, bütçeli hediye fikirleri ve özel hatırlatıcılarla saniyeler içinde yeni doğum günü ekleyin.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag" data-i18n="ik.gal.5.t1">Otomatik Yaş &amp; Burç</li>
+                <li class="tag" data-i18n="ik.gal.5.t2">Kişi Tema Rengi</li>
+                <li class="tag" data-i18n="ik.gal.5.t3">Fotoğraf &amp; Kategori</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <!-- Ekran 06 -->
+          <figure class="showcase-item showcase-item--mobile reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">06 / 07</span>
+                <span class="showcase-item__module" data-i18n="ik.gal.6.mod">AYARLAR &amp; YEDEKLEME</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/iyi-ki/6_ayarlar_koyu.png"
+                data-lightbox-title="06 / 07 — Tam Kontrol Sunan Ayarlar"
+                data-lightbox-caption="Bildirim saatini, kaç gün önce hatırlatılacağını, bildirim sesini, tema modunu (Koyu/Açık), uygulama dilini (TR/EN) ve JSON yedeğinizi tek ekrandan yönetin."
+                data-lightbox-title-en="06 / 07 — Full-Control Settings"
+                data-lightbox-caption-en="Manage notification time, reminder lead days, notification sound, theme mode (Dark/Light), app language (TR/EN), and JSON backup from one screen."
+              >
+                <span data-i18n="fb.gal.zoom">TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="showcase-item__media showcase-item__media--mobile"
+              data-lightbox-src="../assets/projects/iyi-ki/6_ayarlar_koyu.png"
+              data-lightbox-title="06 / 07 — Tam Kontrol Sunan Ayarlar"
+              data-lightbox-caption="Bildirim saatini, kaç gün önce hatırlatılacağını, bildirim sesini, tema modunu (Koyu/Açık), uygulama dilini (TR/EN) ve JSON yedeğinizi tek ekrandan yönetin."
+              data-lightbox-title-en="06 / 07 — Full-Control Settings"
+              data-lightbox-caption-en="Manage notification time, reminder lead days, notification sound, theme mode (Dark/Light), app language (TR/EN), and JSON backup from one screen."
+              aria-label="6_ayarlar_koyu.png görselini tam ekran incele"
+            >
+              <img
+                src="../assets/projects/iyi-ki/6_ayarlar_koyu.png"
+                alt="İyi Ki bildirim saati, hatırlatma günü, ses, tema ve dil ayarları ekranı"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title" data-i18n="ik.gal.6.title">Tam Kontrol Sunan Ayarlar</h3>
+              <p class="showcase-item__desc" data-i18n="ik.gal.6.desc">
+                Bildirim saatini, kaç gün önce hatırlatılacağını, bildirim sesini, tema modunu (Koyu/Açık), uygulama dilini (TR/EN) ve JSON yedeğinizi tek ekrandan yönetin.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag" data-i18n="ik.gal.6.t1">Bildirim Saati &amp; Ses</li>
+                <li class="tag" data-i18n="ik.gal.6.t2">JSON Dışa/İçe Aktarım</li>
+                <li class="tag" data-i18n="ik.gal.6.t3">TR / EN &amp; Tema</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <!-- Ekran 07 (Tam Genişlik Split Kart) -->
+          <figure class="showcase-item showcase-item--mobile-wide reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">07 / 07</span>
+                <span class="showcase-item__module" data-i18n="ik.gal.7.mod">AÇIK TEMA • GÜN IŞIĞI KONFORU</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/iyi-ki/7_takvim_acik.png"
+                data-lightbox-title="07 / 07 — Göz Yormayan Açık Tema"
+                data-lightbox-caption="Koyu antrasit modun yanında, sıcak kırık beyaz yüzeyler ve mat adaçayı yeşili vurgularla gün ışığında da konforlu kullanım sunan Açık Tema."
+                data-lightbox-title-en="07 / 07 — Eye-Friendly Light Theme"
+                data-lightbox-caption-en="Alongside the dark anthracite mode, the Light Theme delivers comfortable daylight legibility with warm off-white surfaces and matte sage-green accents."
+              >
+                <span data-i18n="fb.gal.zoom">TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="showcase-item__split">
+              <button
+                type="button"
+                class="showcase-item__media showcase-item__media--mobile"
+                data-lightbox-src="../assets/projects/iyi-ki/7_takvim_acik.png"
+                data-lightbox-title="07 / 07 — Göz Yormayan Açık Tema"
+                data-lightbox-caption="Koyu antrasit modun yanında, sıcak kırık beyaz yüzeyler ve mat adaçayı yeşili vurgularla gün ışığında da konforlu kullanım sunan Açık Tema."
+                data-lightbox-title-en="07 / 07 — Eye-Friendly Light Theme"
+                data-lightbox-caption-en="Alongside the dark anthracite mode, the Light Theme delivers comfortable daylight legibility with warm off-white surfaces and matte sage-green accents."
+                aria-label="7_takvim_acik.png görselini tam ekran incele"
+              >
+                <img
+                  src="../assets/projects/iyi-ki/7_takvim_acik.png"
+                  alt="İyi Ki sıcak kırık beyaz ve mat adaçayı yeşili açık tema takvim görünümü"
+                  loading="lazy"
+                />
+              </button>
+              <figcaption class="showcase-item__caption">
+                <h3 class="showcase-item__title" data-i18n="ik.gal.7.title">Göz Yormayan Açık Tema</h3>
+                <p class="showcase-item__desc" data-i18n="ik.gal.7.desc">
+                  Koyu antrasit modun yanında, sıcak kırık beyaz yüzeyler ve mat adaçayı yeşili vurgularla gün ışığında da konforlu kullanım sunan Açık Tema.
+                </p>
+                <ul class="showcase-item__points">
+                  <li class="tag" data-i18n="ik.gal.7.t1">Kırık Beyaz Yüzeyler</li>
+                  <li class="tag" data-i18n="ik.gal.7.t2">Adaçayı Yeşili Vurgu</li>
+                  <li class="tag" data-i18n="ik.gal.7.t3">Çift Tema Mimarisi</li>
+                </ul>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. TEKNOLOJİ YIĞINI & GEZİNTİ -->
+    <section class="section section--contact" id="teknolojiler">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">03</span>
+          <h2 class="section-title" data-i18n="ik.tech.title">Kullanılan Teknolojiler</h2>
+          <span class="section-tag mono" data-i18n="ik.tech.tag">TEKNOLOJİ YIĞINI</span>
+        </div>
+
+        <ul class="tag-list reveal">
+          <li class="tag tag--accent">Flutter</li>
+          <li class="tag tag--accent">Dart</li>
+          <li class="tag tag--accent">Provider</li>
+          <li class="tag tag--accent">Hive (Offline-First)</li>
+          <li class="tag">Local Notifications</li>
+          <li class="tag">Firebase</li>
+          <li class="tag">Google Play Games</li>
+          <li class="tag">GitHub Actions CI/CD</li>
+        </ul>
+
+        <div class="project-footer-nav reveal">
+          <a href="../index.html#projeler" class="btn btn--outline">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span data-i18n="fb.nav.back">Tüm Projelere Dön</span>
+          </a>
+
+          <a href="../index.html#iletisim" class="btn btn--primary">
+            <span data-i18n="fb.nav.contact">Proje Hakkında İletişime Geç</span>
+            <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alt Bilgi (Footer) -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <span class="mono">&copy; 2026 Mehmet Vehbi Demir</span>
+        <span class="footer__sep" aria-hidden="true">/</span>
+        <span class="mono" data-i18n="footer.location">Balıkesir / Bandırma</span>
+      </div>
+      <a href="#proje-ust" class="footer__top mono">
+        <span data-i18n="footer.top">YUKARI ÇIK</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <line x1="12" y1="19" x2="12" y2="5"></line>
+          <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Tam Ekran Görsel İnceleme (Lightbox) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+    <div class="lightbox__dialog">
+      <div class="lightbox__header">
+        <div class="lightbox__meta">
+          <span class="lightbox__counter mono" id="lightbox-counter">01 / 07</span>
+          <h3 class="lightbox__title" id="lightbox-title">Ekran Görüntüsü</h3>
+        </div>
+        <div class="lightbox__controls">
+          <button type="button" class="lightbox__btn" id="lightbox-prev" aria-label="Önceki görsel">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="lightbox__btn" id="lightbox-next" aria-label="Sonraki görsel">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="lightbox__btn" id="lightbox-close" aria-label="Önizlemeyi kapat">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox__stage">
+        <img id="lightbox-image" src="" alt="" />
+      </div>
+      <div class="lightbox__footer" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Keskin Köşeli Bildirim Kutusu (Toast) -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast__indicator" aria-hidden="true"></span>
+    <span class="toast__message mono" id="toast-message">E-posta panoya kopyalandı.</span>
+  </div>
+
+  <script src="../i18n.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>
