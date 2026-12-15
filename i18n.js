@@ -39,6 +39,7 @@
     'hero.lead': 'I am a senior Management Information Systems student focused on backend systems, mobile app development, and business process automation using Python, FastAPI, Flutter, and SQL. Through projects like ‘Fatura Noktası’, ‘İyi Ki’, and ‘CampusHub’, I turn ideas into production-ready software while leading university technology communities.',
     'hero.ctaProjects': 'Explore Projects',
     'hero.ctaContact': 'Get in Touch',
+    'hero.ctaCv': 'Download CV (PDF)',
     'hero.panel.titleLabel': 'TITLE',
     'hero.panel.titleVal': 'Software Developer — Backend, Mobile & Automation',
     'hero.panel.eduLabel': 'EDUCATION',
