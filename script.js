@@ -77,7 +77,7 @@
   const desktopNav = document.getElementById('desktop-nav');
   const navLinks = Array.from(document.querySelectorAll('.nav__link'));
   const navUnderline = document.getElementById('nav-underline');
-  let activeLink = navLinks[0] || null;
+  let activeLink = navLinks.find((link) => link.classList.contains('is-active')) || navLinks[0] || null;
 
   function moveUnderline(target) {
     if (!desktopNav || !navUnderline) return;
@@ -115,6 +115,11 @@
     .filter(Boolean);
 
   function updateActiveSectionOnScroll() {
+    if (!sections.length) {
+      moveUnderline(activeLink);
+      return;
+    }
+
     const scrollPos = window.scrollY + 140;
     let currentId = sectionIds[0];
 
@@ -250,10 +255,81 @@
   });
 
   /* ------------------------------------------------------------------------
+     7. Tam Ekran Görsel İnceleme (Lightbox)
+     ------------------------------------------------------------------------ */
+  function initLightbox() {
+    const lightbox = document.getElementById('lightbox');
+    const triggers = Array.from(document.querySelectorAll('[data-lightbox-src]'));
+    if (!lightbox || !triggers.length) return;
+
+    const imgEl = document.getElementById('lightbox-image');
+    const counterEl = document.getElementById('lightbox-counter');
+    const titleEl = document.getElementById('lightbox-title');
+    const captionEl = document.getElementById('lightbox-caption');
+    const prevBtn = document.getElementById('lightbox-prev');
+    const nextBtn = document.getElementById('lightbox-next');
+    const closeBtn = document.getElementById('lightbox-close');
+
+    let currentIndex = 0;
+
+    function renderSlide(index) {
+      currentIndex = (index + triggers.length) % triggers.length;
+      const item = triggers[currentIndex];
+      const src = item.dataset.lightboxSrc || '';
+      const title = item.dataset.lightboxTitle || '';
+      const caption = item.dataset.lightboxCaption || '';
+
+      if (imgEl) {
+        imgEl.src = src;
+        imgEl.alt = title;
+      }
+      if (counterEl) {
+        counterEl.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(triggers.length).padStart(2, '0')}`;
+      }
+      if (titleEl) titleEl.textContent = title;
+      if (captionEl) captionEl.textContent = caption;
+    }
+
+    function openLightbox(index) {
+      renderSlide(index);
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      if (!lightbox.classList.contains('is-open')) return;
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    triggers.forEach((trigger, index) => {
+      trigger.addEventListener('click', () => openLightbox(index));
+    });
+
+    if (prevBtn) prevBtn.addEventListener('click', () => renderSlide(currentIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => renderSlide(currentIndex + 1));
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') renderSlide(currentIndex - 1);
+      if (e.key === 'ArrowRight') renderSlide(currentIndex + 1);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Başlatma
      ------------------------------------------------------------------------ */
   window.addEventListener('DOMContentLoaded', () => {
     runPreloader();
     updateActiveSectionOnScroll();
+    initLightbox();
   });
 })();

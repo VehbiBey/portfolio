@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="180x180" href="../favicon.png" />
+  <link rel="apple-touch-icon" href="../favicon.png" />
+  <title>Fatura Noktası — Trendyol Fatura &amp; Mikro Portal Otomasyon Botu | Mehmet Vehbi Demir</title>
+  <meta name="description" content="Fatura Noktası v1.0.2 — Trendyol Satıcı API ile Mikro Grup e-Arşiv Fatura Portalını uçtan uca bağlayan FastAPI, Playwright ve Supabase tabanlı fatura otomasyon sistemi." />
+  <link rel="canonical" href="https://mehmetvehbidemir.com.tr/projeler/fatura-bot.html" />
+
+  <!-- Open Graph / LinkedIn Önizleme Etiketleri -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://mehmetvehbidemir.com.tr/projeler/fatura-bot.html" />
+  <meta property="og:title" content="Fatura Noktası — Trendyol e-Arşiv Fatura Otomasyonu | Mehmet Vehbi Demir" />
+  <meta property="og:description" content="Trendyol Satıcı API ve Mikro/GİB e-Arşiv portalını uçtan uca bağlayan otomasyon sistemi: canlı akış, VUK 231/5 SLA takibi, toplu kesim ve PDF önizleme." />
+  <meta property="og:image" content="https://mehmetvehbidemir.com.tr/assets/projects/fatura-bot/02_dashboard_dark.png" />
+
+  <!-- X (Twitter) Kart Önizlemesi -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fatura Noktası — Trendyol e-Arşiv Fatura Otomasyonu" />
+  <meta name="twitter:description" content="FastAPI, Playwright, SQLAlchemy ve Supabase ile geliştirilen uçtan uca e-Arşiv fatura otomasyonu." />
+  <meta name="twitter:image" content="https://mehmetvehbidemir.com.tr/assets/projects/fatura-bot/02_dashboard_dark.png" />
+
+  <!-- Tipografi: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <!-- Sabit Navigasyon Çubuğu -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="../index.html" class="brand" aria-label="Mehmet Vehbi Demir Ana Sayfa">
+        <span class="brand__mark">MVD</span>
+        <span class="brand__sep" aria-hidden="true">/</span>
+        <span class="brand__name">Mehmet Vehbi Demir</span>
+      </a>
+
+      <nav class="nav" id="desktop-nav" aria-label="Ana Menü">
+        <ul class="nav__list">
+          <li><a href="../index.html#hakkimda" class="nav__link" data-section="hakkimda">Hakkımda</a></li>
+          <li><a href="../index.html#yetkinlikler" class="nav__link" data-section="yetkinlikler">Yetkinlikler</a></li>
+          <li><a href="../index.html#deneyim" class="nav__link" data-section="deneyim">Deneyim &amp; Eğitim</a></li>
+          <li><a href="../index.html#projeler" class="nav__link is-active" data-section="projeler">Projeler</a></li>
+          <li><a href="../index.html#sertifikalar" class="nav__link" data-section="sertifikalar">Sertifikalar</a></li>
+          <li><a href="../index.html#iletisim" class="nav__link" data-section="iletisim">İletişim</a></li>
+        </ul>
+        <span class="nav__underline" id="nav-underline" aria-hidden="true"></span>
+      </nav>
+
+      <div class="header__actions">
+        <button
+          type="button"
+          class="btn btn--ghost btn--sm copy-email-trigger"
+          data-copy="mehvehdem@gmail.com"
+          aria-label="E-posta adresini kopyala"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14"></rect>
+            <polyline points="3 7 12 13 21 7"></polyline>
+          </svg>
+          <span class="mono">mehvehdem@gmail.com</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Menüyü aç"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobil Çekmece Menü -->
+  <div class="mobile-backdrop" id="mobile-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobil Menü" aria-hidden="true">
+    <div class="mobile-drawer__header">
+      <span class="mono">NAVİGASYON</span>
+      <button type="button" class="mobile-drawer__close" id="mobile-close" aria-label="Menüyü kapat">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-drawer__nav">
+      <a href="../index.html#hakkimda" class="mobile-drawer__link"><span class="mono">01</span>Hakkımda</a>
+      <a href="../index.html#yetkinlikler" class="mobile-drawer__link"><span class="mono">02</span>Yetkinlikler</a>
+      <a href="../index.html#deneyim" class="mobile-drawer__link"><span class="mono">03</span>Deneyim &amp; Eğitim</a>
+      <a href="../index.html#projeler" class="mobile-drawer__link"><span class="mono">04</span>Projeler</a>
+      <a href="../index.html#sertifikalar" class="mobile-drawer__link"><span class="mono">05</span>Sertifikalar</a>
+      <a href="../index.html#iletisim" class="mobile-drawer__link"><span class="mono">06</span>İletişim</a>
+    </nav>
+    <div class="mobile-drawer__footer">
+      <button type="button" class="btn btn--outline btn--full copy-email-trigger" data-copy="mehvehdem@gmail.com">
+        <span class="mono">mehvehdem@gmail.com</span>
+        <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13"></rect>
+          <path d="M5 15H4V4h11v1"></path>
+        </svg>
+      </button>
+      <div class="mobile-drawer__socials">
+        <a href="https://github.com/VehbiBey" target="_blank" rel="noopener noreferrer" class="mono">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/mehmet-vehbi-demir-854734289/" target="_blank" rel="noopener noreferrer" class="mono">LinkedIn ↗</a>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- PROJE HERO ALANI -->
+    <section class="hero project-hero" id="proje-ust">
+      <div class="container">
+        <a href="../index.html#projeler" class="breadcrumb">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>PROJELERE DÖN</span>
+        </a>
+
+        <div class="hero__grid">
+          <div class="hero__content">
+            <div class="hero__eyebrow reveal">
+              <span class="status-square" aria-hidden="true"></span>
+              <span class="mono">PROJE // 01</span>
+              <span class="hero__divider" aria-hidden="true">//</span>
+              <span class="mono">2026 – DEVAM EDİYOR</span>
+              <span class="hero__divider" aria-hidden="true">//</span>
+              <span class="mono">FATURA NOKTASI v1.0.2</span>
+            </div>
+
+            <h1 class="hero__title reveal">
+              Trendyol Fatura &amp;<br />
+              <span class="hero__title-accent">Mikro Portal Otomasyonu</span>
+            </h1>
+
+            <p class="hero__lead reveal">
+              E-ticaret operasyonlarında her Trendyol siparişi için manuel e-Arşiv faturası düzenleme, onaylama ve PDF yükleme yükünü ortadan kaldıran uçtan uca otomasyon platformu.
+              Trendyol Satıcı API ile Mikro Grup / GİB e-Arşiv Portalını tek bir canlı kontrol merkezinde buluşturur; VUK 231/5 sürelerini denetler, kuruş sapması olmadan fatura keser ve mükerrer işlemi engeller.
+            </p>
+
+            <div class="hero__actions reveal">
+              <a href="#galeri" class="btn btn--primary">
+                <span>Ekran Görüntülerini İncele</span>
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+              </a>
+              <a href="https://github.com/VehbiBey/FaturaBot" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+                <span>GitHub Deposu</span>
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero__panel reveal" aria-label="Proje Teknik Özeti">
+            <div class="spec-cell">
+              <span class="spec-cell__label mono">ROL &amp; KAPSAM</span>
+              <span class="spec-cell__value">Uçtan Uca Mimari, Backend &amp; Otomasyon</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell__label mono">YAŞAM DÖNGÜSÜ</span>
+              <span class="spec-cell__value mono">PENDING → DRAFT → APPROVED → COMPLETED</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell__label mono">ÇEKİRDEK YIĞIN</span>
+              <span class="spec-cell__value">Python, FastAPI, Playwright, SQLAlchemy, Supabase</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell__label mono">ARAYÜZ &amp; ÇIKTI</span>
+              <span class="spec-cell__value">6 Modül Ekranı • Koyu &amp; Açık Tema • Canlı Akış</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. SİSTEM MİMARİSİ & ÖNE ÇIKAN ÖZELLİKLER -->
+    <section class="section" id="mimari">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">01</span>
+          <h2 class="section-title">Sistem Mimarisi &amp; Çözüm</h2>
+          <span class="section-tag mono">TEKNİK MİMARİ</span>
+        </div>
+
+        <div class="project-highlights">
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono skill-card__code">MODÜL // 01</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </div>
+            <h3 class="skill-card__title">Çift Yönlü Canlı API Doğrulaması</h3>
+            <p class="project-card__desc skill-card__desc">
+              Trendyol Partner API ile anlık senkronizasyon kurarak sistemde önceden faturalandırılmış, iptal edilmiş veya iade sürecine girmiş siparişleri kesim öncesinde yakalar ve mükerrer fatura riskini ortadan kaldırır.
+            </p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono skill-card__code">MODÜL // 02</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="9" y1="21" x2="9" y2="9"></line>
+              </svg>
+            </div>
+            <h3 class="skill-card__title">Playwright e-Arşiv Portal Motoru</h3>
+            <p class="project-card__desc skill-card__desc">
+              Mikro Grup / GİB e-Arşiv portalında taslak oluşturma, tutar/KDV kontrolü, onaylama ve resmi PDF belgesini indirip Trendyol siparişine yükleme adımlarını tekil veya toplu olarak otomatikleştirir.
+            </p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono skill-card__code">MODÜL // 03</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15 15"></polyline>
+              </svg>
+            </div>
+            <h3 class="skill-card__title">VUK 231/5 SLA &amp; Ürün Eşleştirme</h3>
+            <p class="project-card__desc skill-card__desc">
+              Yasal 7 günlük fatura kesim süresini her sipariş için canlı geri sayımla takip eder, kritik siparişleri <code>Acil</code> filtresinde öne çıkarır ve kod değiştirmeden ürün/varyant eşleştirme (mapping) yapılmasına olanak tanır.
+            </p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="mono skill-card__code">MODÜL // 04</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                <path d="M12 2L4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3z"></path>
+              </svg>
+            </div>
+            <h3 class="skill-card__title">Çoklu Cihaz Kilidi &amp; Güvenlik</h3>
+            <p class="project-card__desc skill-card__desc">
+              <code>is_processing</code> atomik işlem kilidi ile aynı faturanın iki cihazdan eş zamanlı kesilmesini önler; bcrypt/JWT oturum yönetimi, Cloudflare Tunnel erişim koruması, 7 günlük TTL temizliği ve Telegram bildirimleri sunar.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. EKRAN GÖRÜNTÜLERİ & ARAYÜZ İNCELEMESİ -->
+    <section class="section" id="galeri">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">02</span>
+          <h2 class="section-title">Ekran Görüntüleri &amp; Modüller</h2>
+          <span class="section-tag mono">06 GÖRSEL • DETAYLI İNCELEME</span>
+        </div>
+
+        <div class="showcase-list">
+          <!-- Görsel 01 -->
+          <figure class="showcase-item reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">01 / 06</span>
+                <span class="showcase-item__module">KİMLİK DOĞRULAMA &amp; GÜVENLİ ERİŞİM</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/fatura-bot/01_login_dark.png"
+                data-lightbox-title="01 / 06 — Güvenli Giriş ve Oturum Yönetimi (Koyu Tema)"
+                data-lightbox-caption="Fatura Noktası v1.0.2 giriş ekranı: bcrypt/JWT tabanlı şifreli oturum doğrulaması, 7 günlük 'Beni hatırla' desteği, aktif Cloudflare Tunnel koruma göstergesi ve sağ üstten tek tıkla Açık/Koyu tema geçişi."
+              >
+                <span>TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="showcase-item__media"
+              data-lightbox-src="../assets/projects/fatura-bot/01_login_dark.png"
+              data-lightbox-title="01 / 06 — Güvenli Giriş ve Oturum Yönetimi (Koyu Tema)"
+              data-lightbox-caption="Fatura Noktası v1.0.2 giriş ekranı: bcrypt/JWT tabanlı şifreli oturum doğrulaması, 7 günlük 'Beni hatırla' desteği, aktif Cloudflare Tunnel koruma göstergesi ve sağ üstten tek tıkla Açık/Koyu tema geçişi."
+              aria-label="01_login_dark.png görselini tam ekran incele"
+            >
+              <img
+                src="../assets/projects/fatura-bot/01_login_dark.png"
+                alt="Fatura Noktası v1.0.2 koyu tema güvenli giriş ekranı"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title">Güvenli Giriş ve Oturum Yönetimi (Koyu Tema)</h3>
+              <p class="showcase-item__desc">
+                Yetkisiz erişime karşı bcrypt parola hashleme ve JWT token tabanlı oturum yönetimiyle korunan <strong>Fatura Noktası v1.0.2</strong> giriş ekranı. Operatörler için 7 günlük &ldquo;Beni hatırla&rdquo; oturum devamlılığı, altta aktif şifreli oturum ve Cloudflare Tunnel güvenlik durumu bildirimi, sağ üst köşede ise giriş anından itibaren Açık/Koyu tema tercihi sunulur.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag">bcrypt &amp; JWT</li>
+                <li class="tag">Cloudflare Tunnel Koruması</li>
+                <li class="tag">7 Günlük Oturum</li>
+                <li class="tag">Tema Değiştirici</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <!-- Görsel 02 -->
+          <figure class="showcase-item reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">02 / 06</span>
+                <span class="showcase-item__module">ANA OPERASYON PANELİ &amp; CANLI AKIŞ</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/fatura-bot/02_dashboard_dark.png"
+                data-lightbox-title="02 / 06 — Trendyol e-Arşiv Fatura Merkezi ve Canlı Akış"
+                data-lightbox-caption="Ana kontrol paneli: Bekleyen, Kesilen/Onaylı, İşlemde (Kilitli) ve Hatalı/İptal KPI kartları, VUK 231/5 kalan gün sayaçları, Acil filtresi, tek tıkla durum bazlı işlem butonları ve sol altta canlı Supabase / e-Arşiv Portal sağlık göstergeleri."
+              >
+                <span>TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="showcase-item__media"
+              data-lightbox-src="../assets/projects/fatura-bot/02_dashboard_dark.png"
+              data-lightbox-title="02 / 06 — Trendyol e-Arşiv Fatura Merkezi ve Canlı Akış"
+              data-lightbox-caption="Ana kontrol paneli: Bekleyen, Kesilen/Onaylı, İşlemde (Kilitli) ve Hatalı/İptal KPI kartları, VUK 231/5 kalan gün sayaçları, Acil filtresi, tek tıkla durum bazlı işlem butonları ve sol altta canlı Supabase / e-Arşiv Portal sağlık göstergeleri."
+              aria-label="02_dashboard_dark.png görselini tam ekran incele"
+            >
+              <img
+                src="../assets/projects/fatura-bot/02_dashboard_dark.png"
+                alt="Trendyol e-Arşiv Fatura Merkezi koyu tema ana kontrol paneli"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title">Trendyol e-Arşiv Fatura Merkezi ve Canlı Akış (Koyu Tema)</h3>
+              <p class="showcase-item__desc">
+                Tüm faturalama yaşam döngüsünün yönetildiği ana operasyon kokpiti. Üst bölümde <em>Bekleyen Siparişler</em>, <em>Kesilen / Onaylı</em>, <em>İşlemde (Kilitli)</em> ve <em>Hatalı / İptal</em> sayaçlarıyla birlikte canlı akış durumu yer alır. Sol menü; Kurumsal (VKN), Taslak Faturalar, Trendyol&rsquo;a Yüklendi, Sistem Logları, Kullanıcılar, Muhasebe &amp; İcmal ve Mağazalar modüllerine hızlı erişim sağlarken sol alt panel <strong>Supabase</strong> ve <strong>e-Arşiv Portal</strong> bağlantı sağlığını anlık izler. Sipariş satırlarında VUK 231/5 kalan gün rozetleri (ör. kritik <code>2 gün kaldı</code> uyarısı), arama/filtreleme ve her adımın durumuna göre dinamik aksiyon butonları (<code>Fatura Kes</code>, <code>Onayla</code>, <code>Kilitli</code>, <code>Yükle</code>) bulunur.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag">Canlı Akış</li>
+                <li class="tag">VUK 231/5 Geri Sayım</li>
+                <li class="tag">Durum Bazlı Aksiyonlar</li>
+                <li class="tag">Supabase &amp; Portal Monitörü</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <!-- Görsel 03 -->
+          <figure class="showcase-item reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">03 / 06</span>
+                <span class="showcase-item__module">DETAY ÇEKMECESİ &amp; TOPLU İŞLEM</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/fatura-bot/03_dashboard_detail_and_batch.png"
+                data-lightbox-title="03 / 06 — Sipariş Detay Çekmecesi ve Toplu İşlem Çubuğu"
+                data-lightbox-caption="Sağda açılan Sipariş & Fatura Detayı çekmecesinde Genel Toplam, Matrah ve KDV kırılımı, Bireysel (TCKN) alıcı bilgileri ile Fatura Kes / Önizle / Eşitle butonları; altta çoklu seçimde aktifleşen Taslak Oluştur ve Toplu Kes & Yükle çubuğu."
+              >
+                <span>TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="showcase-item__media"
+              data-lightbox-src="../assets/projects/fatura-bot/03_dashboard_detail_and_batch.png"
+              data-lightbox-title="03 / 06 — Sipariş Detay Çekmecesi ve Toplu İşlem Çubuğu"
+              data-lightbox-caption="Sağda açılan Sipariş & Fatura Detayı çekmecesinde Genel Toplam, Matrah ve KDV kırılımı, Bireysel (TCKN) alıcı bilgileri ile Fatura Kes / Önizle / Eşitle butonları; altta çoklu seçimde aktifleşen Taslak Oluştur ve Toplu Kes & Yükle çubuğu."
+              aria-label="03_dashboard_detail_and_batch.png görselini tam ekran incele"
+            >
+              <img
+                src="../assets/projects/fatura-bot/03_dashboard_detail_and_batch.png"
+                alt="Sipariş ve fatura detayı yan çekmecesi ile alt toplu işlem çubuğu"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title">Sipariş Detay Çekmecesi ve Toplu İşlem Çubuğu</h3>
+              <p class="showcase-item__desc">
+                Tekil inceleme ve yüksek hacimli toplu operasyonların bir arada yönetildiği ekran. Bir sipariş seçildiğinde sağdan açılan <strong>Sipariş &amp; Fatura Detayı</strong> çekmecesi; mağaza bilgisini, Genel Toplam, Matrah ve Hesaplanan KDV ayrımını, Bireysel (TCKN) / Kurumsal (VKN) alıcı detaylarını ve sipariş kalemlerini <code>Fatura Kes</code>, <code>Önizle</code>, <code>Eşitle</code> kısayollarıyla sunar. Tabloda birden fazla satır işaretlendiğinde ise alt bölümde yüzen toplu işlem çubuğu aktifleşerek tek tıkla <code>Taslak Oluştur</code>, <code>Toplu Kes &amp; Yükle</code>, <code>Eşitle</code> ve <code>Sıfırla</code> komutlarını çalıştırır.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag">Matrah &amp; KDV Ayrımı</li>
+                <li class="tag">Toplu Kes &amp; Yükle</li>
+                <li class="tag">Taslak Oluşturma</li>
+                <li class="tag">Yan Detay Çekmecesi</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <!-- Görsel 04 -->
+          <figure class="showcase-item reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">04 / 06</span>
+                <span class="showcase-item__module">e-ARŞİV ÖNİZLEME &amp; TUTAR DOĞRULAMA</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/fatura-bot/04_invoice_preview_modal.png"
+                data-lightbox-title="04 / 06 — e-Arşiv Fatura Önizleme ve Tutar Doğrulama Modalı"
+                data-lightbox-caption="Resmi e-Arşiv fatura önizleme modalı: TUTAR DOĞRULANDI (0.00 TL SAPMA) otomatik kontrol rozeti, Belge No, satıcı/alıcı VKN-TCKN bilgileri, KDV hariç birim fiyat dökümü ve Yazdır / Yeni Sekmede Aç desteği."
+              >
+                <span>TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="showcase-item__media"
+              data-lightbox-src="../assets/projects/fatura-bot/04_invoice_preview_modal.png"
+              data-lightbox-title="04 / 06 — e-Arşiv Fatura Önizleme ve Tutar Doğrulama Modalı"
+              data-lightbox-caption="Resmi e-Arşiv fatura önizleme modalı: TUTAR DOĞRULANDI (0.00 TL SAPMA) otomatik kontrol rozeti, Belge No, satıcı/alıcı VKN-TCKN bilgileri, KDV hariç birim fiyat dökümü ve Yazdır / Yeni Sekmede Aç desteği."
+              aria-label="04_invoice_preview_modal.png görselini tam ekran incele"
+            >
+              <img
+                src="../assets/projects/fatura-bot/04_invoice_preview_modal.png"
+                alt="e-Arşiv fatura önizleme ve 0.00 TL sapma tutar doğrulama modalı"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title">e-Arşiv Fatura Önizleme ve Tutar Doğrulama Modalı</h3>
+              <p class="showcase-item__desc">
+                Kesilen veya taslak aşamasındaki resmi e-Arşiv faturasını panelden çıkmadan tam boyutlu denetlemeyi sağlayan önizleme modalı. Sistem, Trendyol sipariş tutarıyla portalda hesaplanan matrah ve KDV değerlerini kuruş bazında karşılaştırarak sağ üstte <strong>TUTAR DOĞRULANDI (0.00 TL SAPMA)</strong> rozetini üretir. Satıcı ve alıcı VKN/TCKN bilgileri, belge numarası, satır bazında KDV hariç birim fiyat, KDV oranı ve ödenecek toplam tutar tek ekranda görüntülenir; istenirse <code>Yazdır / Yeni Sekmede Aç</code> ile PDF çıktısı alınır.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag">0.00 TL Sapma Kontrolü</li>
+                <li class="tag">Tam Boyutlu Önizleme</li>
+                <li class="tag">PDF Yazdır / Yeni Sekme</li>
+                <li class="tag">Matrah &amp; KDV Dökümü</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <!-- Görsel 05 -->
+          <figure class="showcase-item reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">05 / 06</span>
+                <span class="showcase-item__module">AÇIK TEMA &amp; OPERASYON KONFORU</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/fatura-bot/05_dashboard_light.png"
+                data-lightbox-title="05 / 06 — Yüksek Kontrastlı Açık Tema (Light Mode) Arayüzü"
+                data-lightbox-caption="Gündüz ve aydınlık ofis koşulları için tasarlanan Açık Tema görünümü: tüm KPI kartları, durum rozetleri, SLA kalan gün uyarıları ve canlı sistem göstergeleri yüksek okunabilirlik sunacak şekilde uyarlandı."
+              >
+                <span>TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="showcase-item__media"
+              data-lightbox-src="../assets/projects/fatura-bot/05_dashboard_light.png"
+              data-lightbox-title="05 / 06 — Yüksek Kontrastlı Açık Tema (Light Mode) Arayüzü"
+              data-lightbox-caption="Gündüz ve aydınlık ofis koşulları için tasarlanan Açık Tema görünümü: tüm KPI kartları, durum rozetleri, SLA kalan gün uyarıları ve canlı sistem göstergeleri yüksek okunabilirlik sunacak şekilde uyarlandı."
+              aria-label="05_dashboard_light.png görselini tam ekran incele"
+            >
+              <img
+                src="../assets/projects/fatura-bot/05_dashboard_light.png"
+                alt="Trendyol e-Arşiv Fatura Merkezi yüksek kontrastlı açık tema arayüzü"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title">Yüksek Kontrastlı Açık Tema (Light Mode) Arayüzü</h3>
+              <p class="showcase-item__desc">
+                Aydınlık ofis ortamlarında uzun süreli muhasebe ve e-ticaret operasyonlarını yormadan yürütebilmek için tasarlanan Açık Tema görünümü. TailwindCSS ve Alpine.js ile yönetilen tema sistemi sayesinde durum rozetleri (<code>Portala Gönderilecek</code>, <code>Taslak</code>, <code>İşleniyor</code>, <code>Onaylandı</code>), VUK süre etiketleri ve tüm KPI kartları anlık olarak yüksek kontrastlı açık palete geçiş yapar.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag">TailwindCSS &amp; Alpine.js</li>
+                <li class="tag">Anlık Tema Geçişi</li>
+                <li class="tag">Yüksek Kontrast</li>
+                <li class="tag">Operasyon Odaklı UX</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <!-- Görsel 06 -->
+          <figure class="showcase-item reveal">
+            <div class="showcase-item__bar">
+              <div class="showcase-item__meta mono">
+                <span class="showcase-item__index">06 / 06</span>
+                <span class="showcase-item__module">DESTEK &amp; SİSTEM TANI MERKEZİ</span>
+              </div>
+              <button
+                type="button"
+                class="showcase-item__zoom mono"
+                data-lightbox-src="../assets/projects/fatura-bot/06_support_diagnostics.png"
+                data-lightbox-title="06 / 06 — Destek ve Sistem Tanı Merkezi (Diagnostics)"
+                data-lightbox-caption="Yerleşik Destek ve Sistem Tanı Merkezi: WhatsApp/Telefon/E-posta hızlı destek kanalları, is_processing kilidi ve Portal Meşgul senaryoları için sık karşılaşılan durumlar rehberi ve tek tıkla kopyalanabilen Sistem Tanı Bilgisi paneli."
+              >
+                <span>TAM EKRAN</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="showcase-item__media"
+              data-lightbox-src="../assets/projects/fatura-bot/06_support_diagnostics.png"
+              data-lightbox-title="06 / 06 — Destek ve Sistem Tanı Merkezi (Diagnostics)"
+              data-lightbox-caption="Yerleşik Destek ve Sistem Tanı Merkezi: WhatsApp/Telefon/E-posta hızlı destek kanalları, is_processing kilidi ve Portal Meşgul senaryoları için sık karşılaşılan durumlar rehberi ve tek tıkla kopyalanabilen Sistem Tanı Bilgisi paneli."
+              aria-label="06_support_diagnostics.png görselini tam ekran incele"
+            >
+              <img
+                src="../assets/projects/fatura-bot/06_support_diagnostics.png"
+                alt="Fatura Noktası destek kanalları, SSS ve sistem tanı bilgisi ekranı"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="showcase-item__caption">
+              <h3 class="showcase-item__title">Destek ve Sistem Tanı Merkezi (Diagnostics)</h3>
+              <p class="showcase-item__desc">
+                Operasyon ekibinin sahada karşılaşabileceği teknik durumları kendi başına veya geliştirici desteğiyle dakikalar içinde çözebilmesi için oluşturulan <strong>Destek ve Sistem Tanı Merkezi</strong>. Sol bölümde doğrudan teknik ve operasyon destek kanalları (WhatsApp, telefon, e-posta ve tek tıkla kopyalama) yer alırken, sağdaki rehber <code>is_processing</code> çift kesim kilidi, &ldquo;Portal Meşgul (Diğer Cihaz)&rdquo; durumu, Supabase zaman aşımı ve sipariş senkronizasyon adımlarını açıklar. Alt kısımdaki <strong>Sistem Tanı Bilgisi</strong> kartı ise sürüm, veritabanı bağlantısı, portal uygunluğu ve aktif kilitli fatura sayısını <code>Destek İçin Kopyala</code> butonuyla tek tıkta paylaşılabilir rapora dönüştürür.
+              </p>
+              <ul class="showcase-item__points">
+                <li class="tag">Sistem Tanı Bilgisi</li>
+                <li class="tag">Tek Tıkla Rapor Kopyalama</li>
+                <li class="tag">Çift Kesim Kilidi Rehberi</li>
+                <li class="tag">7/24 Destek Kanalları</li>
+              </ul>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. TEKNOLOJİ YIĞINI & GEZİNTİ -->
+    <section class="section section--contact" id="teknolojiler">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono">03</span>
+          <h2 class="section-title">Kullanılan Teknolojiler</h2>
+          <span class="section-tag mono">TEKNOLOJİ YIĞINI</span>
+        </div>
+
+        <ul class="tag-list reveal">
+          <li class="tag tag--accent">Python</li>
+          <li class="tag tag--accent">FastAPI</li>
+          <li class="tag tag--accent">Playwright (Chromium)</li>
+          <li class="tag tag--accent">SQLAlchemy</li>
+          <li class="tag">Supabase / PostgreSQL</li>
+          <li class="tag">SQLite</li>
+          <li class="tag">Trendyol Partner API</li>
+          <li class="tag">Mikro / GİB e-Arşiv Portal</li>
+          <li class="tag">TailwindCSS</li>
+          <li class="tag">Alpine.js</li>
+          <li class="tag">APScheduler</li>
+          <li class="tag">python-telegram-bot</li>
+          <li class="tag">bcrypt &amp; python-jose (JWT)</li>
+          <li class="tag">pypdf</li>
+          <li class="tag">Cloudflare Tunnel</li>
+        </ul>
+
+        <div class="project-footer-nav reveal">
+          <a href="../index.html#projeler" class="btn btn--outline">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Tüm Projelere Dön</span>
+          </a>
+
+          <a href="../index.html#iletisim" class="btn btn--primary">
+            <span>Proje Hakkında İletişime Geç</span>
+            <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alt Bilgi (Footer) -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <span class="mono">&copy; 2026 Mehmet Vehbi Demir</span>
+        <span class="footer__sep" aria-hidden="true">/</span>
+        <span class="mono">Bandırma, Türkiye</span>
+      </div>
+      <a href="#proje-ust" class="footer__top mono">
+        YUKARI ÇIK
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <line x1="12" y1="19" x2="12" y2="5"></line>
+          <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Tam Ekran Görsel İnceleme (Lightbox) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+    <div class="lightbox__dialog">
+      <div class="lightbox__header">
+        <div class="lightbox__meta">
+          <span class="lightbox__counter mono" id="lightbox-counter">01 / 06</span>
+          <h3 class="lightbox__title" id="lightbox-title">Ekran Görüntüsü</h3>
+        </div>
+        <div class="lightbox__controls">
+          <button type="button" class="lightbox__btn" id="lightbox-prev" aria-label="Önceki görsel">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="lightbox__btn" id="lightbox-next" aria-label="Sonraki görsel">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="lightbox__btn" id="lightbox-close" aria-label="Önizlemeyi kapat">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox__stage">
+        <img id="lightbox-image" src="" alt="" />
+      </div>
+      <div class="lightbox__footer" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Keskin Köşeli Bildirim Kutusu (Toast) -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast__indicator" aria-hidden="true"></span>
+    <span class="toast__message mono" id="toast-message">E-posta panoya kopyalandı.</span>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>
