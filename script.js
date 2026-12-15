@@ -246,11 +246,23 @@
     return ok;
   }
 
+  function getActiveLanguage() {
+    if (window.MVD_I18N && typeof window.MVD_I18N.getCurrentLanguage === 'function') {
+      return window.MVD_I18N.getCurrentLanguage();
+    }
+    return document.documentElement.lang === 'en' ? 'en' : 'tr';
+  }
+
   document.querySelectorAll('.copy-email-trigger').forEach((trigger) => {
     trigger.addEventListener('click', async () => {
       const text = trigger.dataset.copy || 'mehvehdem@gmail.com';
       const copied = await copyText(text);
-      showToast(copied ? `Kopyalandı: ${text}` : `E-posta: ${text}`);
+      const isEn = getActiveLanguage() === 'en';
+      if (copied) {
+        showToast(isEn ? `Copied: ${text}` : `Kopyalandı: ${text}`);
+      } else {
+        showToast(isEn ? `Email: ${text}` : `E-posta: ${text}`);
+      }
     });
   });
 
@@ -275,9 +287,10 @@
     function renderSlide(index) {
       currentIndex = (index + triggers.length) % triggers.length;
       const item = triggers[currentIndex];
+      const isEn = getActiveLanguage() === 'en';
       const src = item.dataset.lightboxSrc || '';
-      const title = item.dataset.lightboxTitle || '';
-      const caption = item.dataset.lightboxCaption || '';
+      const title = (isEn && item.dataset.lightboxTitleEn) || item.dataset.lightboxTitle || '';
+      const caption = (isEn && item.dataset.lightboxCaptionEn) || item.dataset.lightboxCaption || '';
 
       if (imgEl) {
         imgEl.src = src;
@@ -325,9 +338,93 @@
   }
 
   /* ------------------------------------------------------------------------
+     8. Tema (Koyu / Açık) Yönetimi
+     ------------------------------------------------------------------------ */
+  const THEME_STORAGE_KEY = 'mvd-theme';
+
+  function getSavedTheme() {
+    try {
+      return localStorage.getItem(THEME_STORAGE_KEY) === 'light' ? 'light' : 'dark';
+    } catch (_) {
+      return 'dark';
+    }
+  }
+
+  function updateThemeButtons(theme) {
+    const isLight = theme === 'light';
+    const isEn = getActiveLanguage() === 'en';
+    const nextLabel = isLight
+      ? (isEn ? 'DARK' : 'KOYU')
+      : (isEn ? 'LIGHT' : 'AÇIK');
+    const ariaLabel = isLight
+      ? (isEn ? 'Switch to dark theme' : 'Koyu temaya geç')
+      : (isEn ? 'Switch to light theme' : 'Açık temaya geç');
+
+    document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
+      const labelEl = btn.querySelector('.control-btn__label');
+      if (labelEl) labelEl.textContent = nextLabel;
+      btn.setAttribute('aria-pressed', String(isLight));
+      btn.setAttribute('aria-label', ariaLabel);
+      btn.setAttribute('title', ariaLabel);
+    });
+  }
+
+  function applyTheme(theme) {
+    const normalized = theme === 'light' ? 'light' : 'dark';
+    if (normalized === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, normalized);
+    } catch (_) {
+      // Ignore storage failures
+    }
+
+    updateThemeButtons(normalized);
+  }
+
+  function initTheme() {
+    applyTheme(getSavedTheme());
+
+    document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        applyTheme(current === 'light' ? 'dark' : 'light');
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Dil (TR / EN) Yönetimi
+     ------------------------------------------------------------------------ */
+  function initLanguage() {
+    if (!window.MVD_I18N) return;
+
+    document.addEventListener('mvd:langchange', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      updateThemeButtons(currentTheme);
+      requestAnimationFrame(() => moveUnderline(activeLink));
+    });
+
+    window.MVD_I18N.applyLanguage(window.MVD_I18N.getSavedLanguage());
+
+    document.querySelectorAll('.lang-toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextLang = window.MVD_I18N.getCurrentLanguage() === 'tr' ? 'en' : 'tr';
+        window.MVD_I18N.applyLanguage(nextLang);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Başlatma
      ------------------------------------------------------------------------ */
   window.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    initLanguage();
     runPreloader();
     updateActiveSectionOnScroll();
     initLightbox();

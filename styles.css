@@ -26,6 +26,47 @@
   --container-w: 1200px;
 }
 
+/* Açık (Beyaz) Tema Değişkenleri */
+[data-theme="light"] {
+  --bg: #F8F9FA;
+  --surface: #FFFFFF;
+  --surface-hover: #F1F3F5;
+  --text: #0B0C0E;
+  --text-secondary: #4B5563;
+  --text-muted: #6B7280;
+  --border: #E2E5EA;
+  --border-strong: #CBD2D9;
+  --accent: #2563EB;
+  --accent-dim: rgba(37, 99, 235, 0.08);
+}
+
+[data-theme="light"] .header {
+  background: rgba(248, 249, 250, 0.88);
+}
+
+[data-theme="light"] .mobile-backdrop {
+  background: rgba(11, 12, 14, 0.45);
+}
+
+[data-theme="light"] .project-card__media,
+[data-theme="light"] .showcase-item__media {
+  background: #E9ECEF;
+}
+
+[data-theme="light"] .project-card__media-badge {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+[data-theme="light"] .lightbox {
+  background: rgba(11, 12, 14, 0.86);
+}
+
+[data-theme="light"] .lightbox__stage {
+  background: #111317;
+}
+
 /* Sıfır Yuvarlatma Kuralı */
 *,
 *::before,
@@ -303,7 +344,77 @@ p {
 .header__actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+}
+
+/* Tema & Dil Kontrol Grubu */
+.control-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  transition: border-color 0.25s var(--ease-sharp), color 0.25s var(--ease-sharp), background-color 0.25s var(--ease-sharp);
+}
+
+.control-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.control-btn .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.control-btn--lang .lang-active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.control-btn--lang .lang-sep {
+  color: var(--border-strong);
+}
+
+.theme-icon-sun {
+  display: inline-block;
+}
+
+.theme-icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .theme-icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-icon-moon {
+  display: inline-block;
+}
+
+.mobile-drawer__controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mobile-drawer__controls .control-btn {
+  width: 100%;
+  height: 40px;
 }
 
 /* Mobil Hamburger */
@@ -619,6 +730,20 @@ p {
   font-size: 0.92rem;
   font-weight: 500;
   color: var(--text);
+}
+
+.spec-cell__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: color 0.25s var(--ease-sharp);
+}
+
+.spec-cell__link:hover {
+  color: var(--accent);
 }
 
 .spec-links {
@@ -982,8 +1107,8 @@ p {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: 1fr;
+  gap: 28px;
 }
 
 .project-card code {
@@ -998,7 +1123,7 @@ p {
 .project-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  padding: 28px;
+  padding: clamp(24px, 3vw, 36px);
   display: flex;
   flex-direction: column;
   transition: border-color 0.3s var(--ease-sharp), background-color 0.3s var(--ease-sharp), transform 0.35s var(--ease-sharp);
@@ -1135,6 +1260,7 @@ p {
   position: relative;
   margin-bottom: 20px;
   aspect-ratio: 16 / 9;
+  max-height: 540px;
   background: #07080a;
   border: 1px solid var(--border);
   overflow: hidden;
@@ -1755,7 +1881,7 @@ p {
   }
 
   .projects-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1763,6 +1889,14 @@ p {
   .brand__name,
   .brand__sep {
     display: none;
+  }
+
+  .control-btn__label {
+    display: none;
+  }
+
+  .control-btn {
+    padding: 0 9px;
   }
 
   .section-header {
