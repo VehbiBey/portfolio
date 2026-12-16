@@ -41,9 +41,9 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-page="campushub">
-  <!-- Yüzen Editoryal Pill Navigasyon -->
+  <!-- Kesintisiz Editoryal Üst Çubuk -->
   <header class="header" id="header">
-    <div class="header__shell">
+    <div class="container header__inner">
       <a href="../index.html" class="brand" aria-label="Mehmet Vehbi Demir Ana Sayfa">
         <span class="brand__name">Mehmet Vehbi</span><span class="brand__dot" aria-hidden="true">.</span>
       </a>
@@ -60,13 +60,13 @@
       </nav>
 
       <div class="header__actions">
-        <button type="button" class="pill-btn pill-btn--lang lang-toggle-btn" aria-label="Switch language to English">
+        <button type="button" class="bare-btn bare-btn--lang lang-toggle-btn" aria-label="Switch language to English">
           <span data-lang-code="tr" class="lang-active">TR</span>
           <span class="lang-sep" aria-hidden="true">/</span>
           <span data-lang-code="en">EN</span>
         </button>
 
-        <button type="button" class="pill-btn pill-btn--icon theme-toggle-btn" aria-label="Koyu temaya geç" aria-pressed="false" title="Koyu temaya geç">
+        <button type="button" class="bare-btn theme-toggle-btn" aria-label="Koyu temaya geç" aria-pressed="false" title="Koyu temaya geç">
           <svg class="icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
@@ -85,7 +85,7 @@
 
         <button
           type="button"
-          class="pill-btn pill-btn--icon copy-email-trigger"
+          class="bare-btn copy-email-trigger"
           data-copy="mehvehdem@gmail.com"
           aria-label="E-posta adresini kopyala: mehvehdem@gmail.com"
           title="mehvehdem@gmail.com"
@@ -133,13 +133,13 @@
     </nav>
     <div class="mobile-drawer__footer">
       <div class="mobile-drawer__controls">
-        <button type="button" class="pill-btn pill-btn--lang lang-toggle-btn" aria-label="Switch language to English">
+        <button type="button" class="bare-btn bare-btn--lang lang-toggle-btn" aria-label="Switch language to English">
           <span data-lang-code="tr" class="lang-active">TR</span>
           <span class="lang-sep" aria-hidden="true">/</span>
           <span data-lang-code="en">EN</span>
         </button>
 
-        <button type="button" class="pill-btn theme-toggle-btn" aria-label="Koyu temaya geç" aria-pressed="false">
+        <button type="button" class="bare-btn theme-toggle-btn" aria-label="Koyu temaya geç" aria-pressed="false">
           <svg class="icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
@@ -158,12 +158,8 @@
         </button>
       </div>
 
-      <button type="button" class="btn btn--soft btn--full copy-email-trigger" data-copy="mehvehdem@gmail.com">
+      <button type="button" class="text-link copy-email-trigger" data-copy="mehvehdem@gmail.com">
         <span class="mono">mehvehdem@gmail.com</span>
-        <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-        </svg>
       </button>
       <div class="mobile-drawer__socials">
         <a href="https://github.com/VehbiBey" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -187,7 +183,7 @@
 
         <div class="hero__grid">
           <div class="hero__content">
-            <div class="hero__status reveal">
+            <div class="hero__eyebrow reveal">
               <span class="status-dot" aria-hidden="true"></span>
               <span data-i18n="ch.eyebrow1">Girişim &amp; Ekosistem</span>
               <span class="hero__sep" aria-hidden="true">·</span>
