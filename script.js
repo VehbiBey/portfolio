@@ -6,51 +6,27 @@
   'use strict';
 
   /* ------------------------------------------------------------------------
-     1. Intro (Preloader) Ekranı — 1.4s + Curtain Wipe
+     1. Scroll-Reveal (IntersectionObserver + Immediate Hash/Above-Fold Reveal)
      ------------------------------------------------------------------------ */
-  const preloader = document.getElementById('preloader');
-  const preloaderBar = document.getElementById('preloader-bar');
-  const preloaderPercent = document.getElementById('preloader-percent');
+  function revealVisibleElements(revealEls) {
+    const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+    const hashTarget = window.location.hash ? document.querySelector(window.location.hash) : null;
+    const hashTop = hashTarget ? hashTarget.getBoundingClientRect().top + window.scrollY : -1;
 
-  function runPreloader() {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!preloader || prefersReduced) {
-      document.body.classList.remove('is-loading');
-      if (preloader) preloader.classList.add('is-done');
-      initRevealObserver();
-      return;
-    }
-
-    const duration = 1350; // 1.2s - 1.6s arası akıcı açılış
-    const startTime = performance.now();
-
-    function tick(now) {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const pct = Math.round(progress * 100);
-
-      if (preloaderBar) preloaderBar.style.width = pct + '%';
-      if (preloaderPercent) preloaderPercent.textContent = String(pct).padStart(2, '0') + '%';
-
-      if (progress < 1) {
-        requestAnimationFrame(tick);
-      } else {
-        setTimeout(() => {
-          preloader.classList.add('is-done');
-          document.body.classList.remove('is-loading');
-          initRevealObserver();
-        }, 120);
+    revealEls.forEach((el) => {
+      if (el.classList.contains('is-visible')) return;
+      const rect = el.getBoundingClientRect();
+      const absTop = rect.top + window.scrollY;
+      if (rect.top < vh + 120 || (hashTop >= 0 && absTop <= hashTop + vh)) {
+        el.classList.add('is-visible');
       }
-    }
-
-    requestAnimationFrame(tick);
+    });
   }
 
-  /* ------------------------------------------------------------------------
-     2. Scroll-Reveal (IntersectionObserver)
-     ------------------------------------------------------------------------ */
   function initRevealObserver() {
-    const revealEls = document.querySelectorAll('.reveal');
+    const revealEls = Array.from(document.querySelectorAll('.reveal'));
+    revealVisibleElements(revealEls);
+
     if (!('IntersectionObserver' in window)) {
       revealEls.forEach((el) => el.classList.add('is-visible'));
       return;
@@ -65,62 +41,39 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.05, rootMargin: '60px 0px 60px 0px' }
     );
 
-    revealEls.forEach((el) => observer.observe(el));
+    revealEls.forEach((el) => {
+      if (!el.classList.contains('is-visible')) {
+        observer.observe(el);
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      requestAnimationFrame(() => revealVisibleElements(revealEls));
+    });
   }
 
   /* ------------------------------------------------------------------------
-     3. Masaüstü Navigasyon — Sliding Underline + Scroll Spy
+     2. Masaüstü Navigasyon — Scroll Spy
      ------------------------------------------------------------------------ */
-  const desktopNav = document.getElementById('desktop-nav');
   const navLinks = Array.from(document.querySelectorAll('.nav__link'));
-  const navUnderline = document.getElementById('nav-underline');
-  let activeLink = navLinks.find((link) => link.classList.contains('is-active')) || navLinks[0] || null;
-
-  function moveUnderline(target) {
-    if (!desktopNav || !navUnderline) return;
-    if (!target) {
-      navUnderline.style.opacity = '0';
-      return;
-    }
-    const navRect = desktopNav.getBoundingClientRect();
-    const linkRect = target.getBoundingClientRect();
-    navUnderline.style.width = linkRect.width + 'px';
-    navUnderline.style.transform = `translateX(${linkRect.left - navRect.left}px)`;
-    navUnderline.style.opacity = '1';
-  }
-
-  function setActiveNavById(sectionId) {
-    const matched = navLinks.find((link) => link.dataset.section === sectionId);
-    if (!matched) return;
-    activeLink = matched;
-    navLinks.forEach((link) => link.classList.toggle('is-active', link === matched));
-    moveUnderline(matched);
-  }
-
-  navLinks.forEach((link) => {
-    link.addEventListener('mouseenter', () => moveUnderline(link));
-    link.addEventListener('focus', () => moveUnderline(link));
-  });
-
-  if (desktopNav) {
-    desktopNav.addEventListener('mouseleave', () => moveUnderline(activeLink));
-  }
-
   const sectionIds = navLinks.map((l) => l.dataset.section).filter(Boolean);
   const sections = sectionIds
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
-  function updateActiveSectionOnScroll() {
-    if (!sections.length) {
-      moveUnderline(activeLink);
-      return;
-    }
+  function setActiveNavById(sectionId) {
+    const matched = navLinks.find((link) => link.dataset.section === sectionId);
+    if (!matched) return;
+    navLinks.forEach((link) => link.classList.toggle('is-active', link === matched));
+  }
 
-    const scrollPos = window.scrollY + 140;
+  function updateActiveSectionOnScroll() {
+    if (!sections.length) return;
+
+    const scrollPos = window.scrollY + 150;
     let currentId = sectionIds[0];
 
     for (const sec of sections) {
@@ -137,10 +90,9 @@
   }
 
   window.addEventListener('scroll', updateActiveSectionOnScroll, { passive: true });
-  window.addEventListener('resize', () => moveUnderline(activeLink));
 
   /* ------------------------------------------------------------------------
-     4. Mobil Çekmece Menü (Staggered)
+     3. Mobil Çekmece Menü
      ------------------------------------------------------------------------ */
   const menuToggle = document.getElementById('menu-toggle');
   const mobileClose = document.getElementById('mobile-close');
@@ -176,7 +128,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     5. Proje Filtreleme
+     4. Proje Filtreleme
      ------------------------------------------------------------------------ */
   const filterBtns = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
@@ -203,7 +155,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. Tek Tıkla E-posta Kopyalama + Keskin Köşeli Bildirim Kutusu
+     5. Tek Tıkla E-posta Kopyalama + Bildirim Kutusu (Toast)
      ------------------------------------------------------------------------ */
   const toast = document.getElementById('toast');
   const toastMessage = document.getElementById('toast-message');
@@ -267,7 +219,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     7. Tam Ekran Görsel İnceleme (Lightbox)
+     6. Tam Ekran Görsel İnceleme (Lightbox)
      ------------------------------------------------------------------------ */
   function initLightbox() {
     const lightbox = document.getElementById('lightbox');
@@ -338,41 +290,41 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Tema (Koyu / Açık) Yönetimi
+     7. Tema (Açık Varsayılan / Koyu) Yönetimi
      ------------------------------------------------------------------------ */
-  const THEME_STORAGE_KEY = 'mvd-theme';
+  const THEME_STORAGE_KEY = 'mvd-theme-v2';
 
   function getSavedTheme() {
     try {
-      return localStorage.getItem(THEME_STORAGE_KEY) === 'light' ? 'light' : 'dark';
+      return localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
     } catch (_) {
-      return 'dark';
+      return 'light';
     }
   }
 
   function updateThemeButtons(theme) {
-    const isLight = theme === 'light';
+    const isDark = theme === 'dark';
     const isEn = getActiveLanguage() === 'en';
-    const nextLabel = isLight
-      ? (isEn ? 'DARK' : 'KOYU')
-      : (isEn ? 'LIGHT' : 'AÇIK');
-    const ariaLabel = isLight
-      ? (isEn ? 'Switch to dark theme' : 'Koyu temaya geç')
-      : (isEn ? 'Switch to light theme' : 'Açık temaya geç');
+    const nextLabel = isDark
+      ? (isEn ? 'Light' : 'Açık')
+      : (isEn ? 'Dark' : 'Koyu');
+    const ariaLabel = isDark
+      ? (isEn ? 'Switch to light theme' : 'Açık temaya geç')
+      : (isEn ? 'Switch to dark theme' : 'Koyu temaya geç');
 
     document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
       const labelEl = btn.querySelector('.control-btn__label');
       if (labelEl) labelEl.textContent = nextLabel;
-      btn.setAttribute('aria-pressed', String(isLight));
+      btn.setAttribute('aria-pressed', String(isDark));
       btn.setAttribute('aria-label', ariaLabel);
       btn.setAttribute('title', ariaLabel);
     });
   }
 
   function applyTheme(theme) {
-    const normalized = theme === 'light' ? 'light' : 'dark';
-    if (normalized === 'light') {
-      document.documentElement.setAttribute('data-theme', 'light');
+    const normalized = theme === 'dark' ? 'dark' : 'light';
+    if (normalized === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
     } else {
       document.documentElement.removeAttribute('data-theme');
     }
@@ -391,22 +343,21 @@
 
     document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-        applyTheme(current === 'light' ? 'dark' : 'light');
+        const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
       });
     });
   }
 
   /* ------------------------------------------------------------------------
-     9. Dil (TR / EN) Yönetimi
+     8. Dil (TR / EN) Yönetimi
      ------------------------------------------------------------------------ */
   function initLanguage() {
     if (!window.MVD_I18N) return;
 
     document.addEventListener('mvd:langchange', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      const currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       updateThemeButtons(currentTheme);
-      requestAnimationFrame(() => moveUnderline(activeLink));
     });
 
     window.MVD_I18N.applyLanguage(window.MVD_I18N.getSavedLanguage());
@@ -420,7 +371,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     10. YouTube Tıkla-Oynat Önizleme (Video Facade)
+     9. YouTube Tıkla-Oynat Önizleme (Video Facade)
      ------------------------------------------------------------------------ */
   function initYouTubeEmbeds() {
     document.querySelectorAll('[data-youtube-id]').forEach((container) => {
@@ -468,7 +419,7 @@
   window.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initLanguage();
-    runPreloader();
+    initRevealObserver();
     updateActiveSectionOnScroll();
     initLightbox();
     initYouTubeEmbeds();
