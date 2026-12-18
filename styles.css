@@ -681,6 +681,58 @@ code {
   margin-top: 2px;
 }
 
+/* Standart PC / dizüstü ekranlarında ilk görünümün (Hero) tam ekrana sığması */
+@media (min-width: 1041px) {
+  .hero:not(.project-hero) {
+    min-height: calc(100vh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
+    display: flex;
+    align-items: center;
+    padding: clamp(16px, 2.8vh, 44px) 0 clamp(20px, 3.2vh, 48px);
+  }
+
+  .hero:not(.project-hero) .hero__eyebrow {
+    margin-bottom: clamp(10px, 1.8vh, 20px);
+  }
+
+  .hero:not(.project-hero) .hero__title {
+    font-size: clamp(2.6rem, min(6.2vw, 9.8vh), 5.2rem);
+    line-height: 0.98;
+  }
+
+  .hero:not(.project-hero) .hero__bottom {
+    margin-top: clamp(16px, 2.8vh, 36px);
+    padding-top: clamp(14px, 2.4vh, 28px);
+  }
+
+  .hero:not(.project-hero) .hero__lead {
+    font-size: clamp(0.94rem, min(1.18vw, 2.05vh), 1.1rem);
+    line-height: 1.66;
+  }
+
+  .hero:not(.project-hero) .hero__actions {
+    margin-top: clamp(16px, 2.6vh, 28px);
+  }
+
+  .hero:not(.project-hero) .hero__meta-row {
+    gap: 3px;
+    padding: clamp(7px, 1.25vh, 12px) 0;
+  }
+
+  .hero:not(.project-hero) .hero__meta-row:first-child {
+    padding-top: 0;
+  }
+
+  .hero:not(.project-hero) .hero__meta-row:last-child {
+    padding-bottom: 0;
+  }
+
+  .hero:not(.project-hero) .hero__meta-value,
+  .hero:not(.project-hero) .hero__meta-link {
+    font-size: clamp(0.88rem, 1.55vh, 0.94rem);
+  }
+}
+
 /* ==========================================================================
    Genel Bölüm Yapısı
    ========================================================================== */
