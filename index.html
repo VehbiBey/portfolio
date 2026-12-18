@@ -33,9 +33,17 @@
 
   <script>
     (function () {
+      var root = document.documentElement;
       try {
         if (localStorage.getItem('mvd-theme-v2') === 'dark') {
-          document.documentElement.setAttribute('data-theme', 'dark');
+          root.setAttribute('data-theme', 'dark');
+        }
+      } catch (_) {}
+      try {
+        if (sessionStorage.getItem('mvd-nav-transition') === '1') {
+          root.classList.add('is-page-entering');
+        } else if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && !window.location.hash) {
+          root.classList.add('is-intro-active');
         }
       } catch (_) {}
     })();
@@ -43,6 +51,20 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="home">
+  <!-- Editoryal Açılış Perdesi -->
+  <div class="page-intro" id="page-intro" aria-hidden="true">
+    <div class="page-intro__inner">
+      <div class="page-intro__mask">
+        <span class="page-intro__name">Mehmet Vehbi <em>Demir</em></span>
+      </div>
+      <div class="page-intro__line">
+        <span class="page-intro__line-fill"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sayfalar Arası Geçiş Perdesi -->
+  <div class="page-transition" id="page-transition" aria-hidden="true"></div>
   <!-- Kesintisiz Editoryal Üst Çubuk -->
   <header class="header" id="header">
     <div class="container header__inner">
@@ -590,7 +612,7 @@
                       </svg>
                     </span>
                     <div>
-                      <span class="project-doc-card__badge" data-i18n="proj.4.docBadge">Resmi Belge &amp; Kanıt • PDF (20 Sayfa)</span>
+                      <span class="project-doc-card__badge" data-i18n="proj.4.docBadge">Resmi Belge • PDF (20 Sayfa)</span>
                       <h4 class="project-doc-card__title" data-i18n="proj.4.docTitle">T.C. Gençlik ve Spor Bakanlığı — ÜNİDES Proje Sonuç Raporu</h4>
                       <p class="project-doc-card__meta" data-i18n="proj.4.docMeta">200 Katılımcı (100 Kadın, 100 Erkek) • Mehmet Akif Ersoy Konferans Salonu • Sahne Fotoğrafları &amp; Uygulama Raporu</p>
                     </div>

@@ -31,9 +31,15 @@
 
   <script>
     (function () {
+      var root = document.documentElement;
       try {
         if (localStorage.getItem('mvd-theme-v2') === 'dark') {
-          document.documentElement.setAttribute('data-theme', 'dark');
+          root.setAttribute('data-theme', 'dark');
+        }
+      } catch (_) {}
+      try {
+        if (sessionStorage.getItem('mvd-nav-transition') === '1') {
+          root.classList.add('is-page-entering');
         }
       } catch (_) {}
     })();
@@ -41,6 +47,8 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-page="iyi-ki">
+  <!-- Sayfalar Arası Geçiş Perdesi -->
+  <div class="page-transition" id="page-transition" aria-hidden="true"></div>
   <!-- Kesintisiz Editoryal Üst Çubuk -->
   <header class="header" id="header">
     <div class="container header__inner">

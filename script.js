@@ -63,6 +63,7 @@
   const sections = sectionIds
     .map((id) => document.getElementById(id))
     .filter(Boolean);
+  let isProgrammaticScroll = false;
 
   function setActiveNavById(sectionId) {
     const matched = navLinks.find((link) => link.dataset.section === sectionId);
@@ -71,7 +72,7 @@
   }
 
   function updateActiveSectionOnScroll() {
-    if (!sections.length) return;
+    if (!sections.length || isProgrammaticScroll) return;
 
     const scrollPos = window.scrollY + 150;
     let currentId = sectionIds[0];
@@ -414,12 +415,277 @@
   }
 
   /* ------------------------------------------------------------------------
+     10. Editoryal Açılış Perdesi, Sayfalar Arası Geçiş & Smooth Anchor Scroll
+     ------------------------------------------------------------------------ */
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function triggerSectionArrival(sectionEl) {
+    if (!sectionEl) return;
+    sectionEl.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => {
+      el.classList.add('is-visible');
+    });
+
+    if (prefersReducedMotion() || !sectionEl.classList.contains('section')) return;
+    sectionEl.classList.remove('is-arriving');
+    void sectionEl.offsetWidth;
+    sectionEl.classList.add('is-arriving');
+    clearTimeout(sectionEl._arriveTimer);
+    sectionEl._arriveTimer = setTimeout(() => {
+      sectionEl.classList.remove('is-arriving');
+    }, 900);
+  }
+
+  function initIntro() {
+    const introEl = document.getElementById('page-intro');
+    const root = document.documentElement;
+
+    if (!introEl || !root.classList.contains('is-intro-active')) {
+      root.classList.remove('is-intro-active');
+      initRevealObserver();
+      return;
+    }
+
+    introEl.classList.add('is-animating');
+    let finished = false;
+
+    function completeIntro() {
+      if (finished) return;
+      finished = true;
+      root.classList.remove('is-intro-active');
+      introEl.classList.add('is-done');
+      initRevealObserver();
+      setTimeout(() => {
+        introEl.classList.remove('is-animating');
+      }, 720);
+    }
+
+    setTimeout(completeIntro, 760);
+    setTimeout(completeIntro, 1800);
+  }
+
+  function initPageTransitions() {
+    const veil = document.getElementById('page-transition');
+    const root = document.documentElement;
+
+    try {
+      sessionStorage.removeItem('mvd-nav-transition');
+    } catch (_) {
+      // Ignore storage failures
+    }
+
+    if (veil && root.classList.contains('is-page-entering')) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          root.classList.remove('is-page-entering');
+          veil.classList.add('is-entering-done');
+          setTimeout(() => {
+            veil.classList.remove('is-entering-done');
+          }, 560);
+        });
+      });
+
+      if (window.location.hash) {
+        const hashTarget = document.querySelector(window.location.hash);
+        if (hashTarget) {
+          setTimeout(() => triggerSectionArrival(hashTarget), 240);
+        }
+      }
+    } else {
+      root.classList.remove('is-page-entering');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+
+      const link = e.target.closest('a[href]');
+      if (!link) return;
+      if (link.target && link.target !== '_self') return;
+      if (link.hasAttribute('download')) return;
+
+      const rawHref = link.getAttribute('href') || '';
+      if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) {
+        return;
+      }
+
+      let url;
+      try {
+        url = new URL(link.href, window.location.href);
+      } catch (_) {
+        return;
+      }
+
+      if (url.origin !== window.location.origin) return;
+      if (/\.pdf$/i.test(url.pathname)) return;
+      if (url.pathname === window.location.pathname && url.hash) return;
+
+      if (!veil || prefersReducedMotion()) return;
+
+      e.preventDefault();
+      closeMobileMenu();
+
+      try {
+        sessionStorage.setItem('mvd-nav-transition', '1');
+      } catch (_) {
+        // Ignore storage failures
+      }
+
+      document.body.classList.add('is-page-leaving');
+      veil.classList.remove('is-entering-done');
+      veil.classList.add('is-leaving');
+
+      setTimeout(() => {
+        window.location.href = url.href;
+      }, 350);
+    });
+
+    window.addEventListener('pageshow', () => {
+      root.classList.remove('is-page-entering', 'is-intro-active');
+      document.body.classList.remove('is-page-leaving');
+      if (veil) {
+        veil.classList.remove('is-leaving', 'is-entering-done');
+      }
+      const introEl = document.getElementById('page-intro');
+      if (introEl) {
+        introEl.classList.remove('is-animating');
+      }
+    });
+  }
+
+  function initSmoothAnchors() {
+    let scrollRafId = null;
+    let cancelListeners = null;
+
+    function stopSmoothScroll() {
+      if (scrollRafId !== null) {
+        cancelAnimationFrame(scrollRafId);
+        scrollRafId = null;
+      }
+      isProgrammaticScroll = false;
+      if (cancelListeners) {
+        cancelListeners();
+        cancelListeners = null;
+      }
+    }
+
+    function easeInOutQuart(t) {
+      return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+
+      const link = e.target.closest('a[href]');
+      if (!link) return;
+
+      let url;
+      try {
+        url = new URL(link.href, window.location.href);
+      } catch (_) {
+        return;
+      }
+
+      if (url.origin !== window.location.origin || url.pathname !== window.location.pathname || !url.hash) {
+        return;
+      }
+
+      const targetId = decodeURIComponent(url.hash.slice(1));
+      if (!targetId) return;
+      const target = document.getElementById(targetId);
+      if (!target) return;
+
+      e.preventDefault();
+      closeMobileMenu();
+      stopSmoothScroll();
+
+      const header = document.getElementById('header');
+      const headerHeight = header ? header.getBoundingClientRect().height : 64;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const rawTop = targetId === 'hero' || targetId === 'proje-ust'
+        ? 0
+        : target.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
+      const targetY = Math.max(0, Math.min(maxScroll, rawTop));
+
+      if (sectionIds.includes(targetId)) {
+        setActiveNavById(targetId);
+      }
+
+      if (prefersReducedMotion()) {
+        window.scrollTo(0, targetY);
+        if (window.location.hash !== url.hash) {
+          history.pushState(null, '', url.hash);
+        }
+        triggerSectionArrival(target);
+        return;
+      }
+
+      const startY = window.scrollY;
+      const distance = targetY - startY;
+      if (Math.abs(distance) < 4) {
+        triggerSectionArrival(target);
+        return;
+      }
+
+      const duration = Math.min(920, Math.max(520, 420 + Math.abs(distance) * 0.22));
+      const startTime = performance.now();
+      isProgrammaticScroll = true;
+
+      const onWheelOrTouch = () => stopSmoothScroll();
+      const onKeyDown = (ev) => {
+        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(ev.key)) {
+          stopSmoothScroll();
+        }
+      };
+
+      window.addEventListener('wheel', onWheelOrTouch, { passive: true, once: true });
+      window.addEventListener('touchstart', onWheelOrTouch, { passive: true, once: true });
+      window.addEventListener('keydown', onKeyDown, { passive: true });
+      cancelListeners = () => {
+        window.removeEventListener('wheel', onWheelOrTouch);
+        window.removeEventListener('touchstart', onWheelOrTouch);
+        window.removeEventListener('keydown', onKeyDown);
+      };
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeInOutQuart(progress);
+        window.scrollTo(0, startY + distance * eased);
+
+        if (progress < 1) {
+          scrollRafId = requestAnimationFrame(step);
+        } else {
+          scrollRafId = null;
+          isProgrammaticScroll = false;
+          if (cancelListeners) {
+            cancelListeners();
+            cancelListeners = null;
+          }
+          if (window.location.hash !== url.hash) {
+            history.pushState(null, '', url.hash);
+          }
+          triggerSectionArrival(target);
+        }
+      }
+
+      scrollRafId = requestAnimationFrame(step);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Başlatma
      ------------------------------------------------------------------------ */
   window.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initLanguage();
-    initRevealObserver();
+    initPageTransitions();
+    initIntro();
+    initSmoothAnchors();
     updateActiveSectionOnScroll();
     initLightbox();
     initYouTubeEmbeds();

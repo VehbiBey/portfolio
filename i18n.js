@@ -163,7 +163,7 @@
     'proj.4.tag3': 'Budget Planning',
     'proj.4.tag4': 'Crisis Management',
     'proj.4.cta': 'Watch 4K Full Recording on YouTube',
-    'proj.4.docBadge': 'Official Document & Proof • PDF (20 Pages)',
+    'proj.4.docBadge': 'Official Document • PDF (20 Pages)',
     'proj.4.docTitle': 'Ministry of Youth & Sports — ÜNİDES Project Final Report',
     'proj.4.docMeta': '200 Participants (100 Female, 100 Male) • Mehmet Akif Ersoy Conference Hall • Stage Photos & Implementation Report',
     'proj.4.docView': 'View Report',
