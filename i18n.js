@@ -8,7 +8,7 @@
   const STORAGE_KEY = 'mvd-lang';
 
   const EN = {
-    'meta.title.home': 'Mehmet Vehbi Demir — Software Developer | Backend, Mobile & Automation',
+    'meta.title.home': 'Mehmet Vehbi Demir',
     'meta.title.faturaBot': 'Fatura Noktası — Trendyol Invoice & Mikro Portal Automation | Mehmet Vehbi Demir',
     'meta.title.campushub': 'CampusHub — Digital Campus Platform, CRM & AI Content Engine | Mehmet Vehbi Demir',
     'meta.title.iyiKi': 'İyi Ki — Modern Birthday Tracker App | Mehmet Vehbi Demir',
